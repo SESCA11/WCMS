@@ -1,0 +1,217 @@
+/* Shared final polish for VM and 3PL shell chrome. UI-only and role-scoped. */
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) {
+    --role-navy: #142b50;
+    --role-navy-soft: #1d3b68;
+    --role-blue: #2858c7;
+    --role-line: #e1e8f2;
+    --role-muted: #71819a;
+}
+
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl),
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) * {
+    box-sizing: border-box;
+}
+
+/* Sidebar: stable geometry, readable labels and consistent icon alignment. */
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-side {
+    width: 270px;
+    flex-basis: 270px;
+    padding: 20px 14px 14px;
+    background: linear-gradient(180deg, #12294b 0%, #142f57 100%);
+    border-right: 1px solid rgba(255, 255, 255, .08);
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-brand {
+    min-height: 58px;
+    margin: 0 7px 22px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(5, 18, 40, .16);
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-brand img {
+    max-width: 178px;
+    height: 36px;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-side > small {
+    display: block;
+    padding: 0 12px;
+    color: #91a7c6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-nav {
+    display: grid;
+    gap: 4px;
+    margin-top: 9px !important;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-nav a {
+    position: relative;
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 11px;
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #d6e1f0;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-nav a:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-nav a.active {
+    background: var(--role-navy-soft);
+    border-color: rgba(255, 255, 255, .12);
+    color: #fff;
+    box-shadow: inset 3px 0 #ffd43b;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-nav a .lucide-icon {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-nav a > span:not(.lucide-icon) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-nav-badge {
+    flex: 0 0 auto;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ffd43b;
+    color: #142b50;
+    font-size: 10px;
+    line-height: 19px;
+    text-align: center;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-profile-card {
+    min-width: 0;
+    margin-top: 14px;
+    padding: 9px;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .06);
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-profile-details { min-width: 0; }
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-profile-details strong { overflow-wrap: anywhere; }
+.wcms-shell:is(.wcms-shell--cs, .wcms-shell--vm, .wcms-shell--3pl) .wcms-sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(216, 227, 244, .14);
+    color: #8ea4c2;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    white-space: nowrap;
+}
+.wcms-shell:is(.wcms-shell--cs, .wcms-shell--vm, .wcms-shell--3pl) .wcms-sidebar-footer i {
+    color: #a9c3e7;
+    font-size: 11px;
+}
+.wcms-shell:is(.wcms-shell--cs, .wcms-shell--vm, .wcms-shell--3pl) .wcms-sidebar-footer b {
+    color: #ffd43b;
+    font-weight: 700;
+}
+.wcms-shell:is(.wcms-shell--cs, .wcms-shell--vm, .wcms-shell--3pl).wcms-sidebar-collapsed .wcms-sidebar-footer span {
+    display: none;
+}
+.wcms-shell:is(.wcms-shell--cs, .wcms-shell--vm, .wcms-shell--3pl).wcms-sidebar-collapsed .wcms-sidebar-footer {
+    border-top-color: transparent;
+}
+
+/* Topbar and account controls. */
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-top {
+    min-height: 72px;
+    padding: 10px 24px;
+    border-bottom: 1px solid var(--role-line);
+    background: #fff;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-top-context,
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-top-actions { min-width: 0; }
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-top-actions { gap: 10px !important; }
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-notification-link {
+    width: 40px;
+    height: 40px;
+    border-color: var(--role-line);
+    border-radius: 10px;
+    color: var(--role-navy);
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-notification-link:hover,
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-notification-link:focus-visible {
+    border-color: #b9cae7;
+    background: #f2f6ff;
+    color: var(--role-blue);
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-notification-badge {
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    border-width: 2px;
+    font-size: 9px;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-notification-dropdown {
+    width: min(380px, calc(100vw - 24px));
+    border-color: var(--role-line);
+    border-radius: 13px;
+}
+
+/* Shared controls: consistent type, height and icon spacing without changing semantics. */
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-content :is(.btn, button.btn, a.btn) {
+    min-height: 38px;
+    border-radius: 8px;
+    font-size: .74rem;
+    font-weight: 650;
+    line-height: 1.25;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-content :is(.btn i, button i, a.btn i) {
+    margin-right: 5px;
+    font-size: .85em;
+    vertical-align: -.04em;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-content :is(input.form-control, select.form-select, textarea.form-control) {
+    max-width: 100%;
+    border-radius: 9px;
+    font-size: .76rem;
+}
+.wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-content :is(.card, .panel, .vm-dashboard-panel, .pl-dashboard-panel, .table-responsive) {
+    min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+    .wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-side {
+        width: min(280px, 85vw);
+        flex-basis: auto;
+        padding-top: 20px;
+    }
+    .wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-top {
+        min-height: 68px;
+        padding: 10px 16px;
+    }
+    .wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl) .wcms-header-user-copy { max-width: 120px; }
+}
+
+@media (min-width: 768px) {
+    .wcms-shell:is(.wcms-shell--vm, .wcms-shell--3pl).wcms-sidebar-collapsed .wcms-side {
+        width: 80px;
+        flex-basis: 80px;
+    }
+        
+    }
+
+ 

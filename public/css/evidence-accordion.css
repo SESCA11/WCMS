@@ -1,0 +1,39 @@
+@layer wcms-legacy {
+.evidence-accordion{margin-top:24px;overflow:hidden;border:1px solid #e5eaf1;border-radius:12px;background:#fff;font-family:'Poppins',Inter,system-ui,sans-serif}
+.evidence-accordion-trigger{display:flex;width:100%;min-height:76px;align-items:center;gap:13px;padding:15px 18px;border:0;background:#fff;text-align:left;cursor:pointer}
+.evidence-accordion-trigger:hover{background:#fbfcfe}
+.evidence-accordion-trigger:focus-visible{outline:3px solid rgba(49,105,205,.24);outline-offset:-3px}
+.evidence-accordion-icon{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;border-radius:10px;background:#eaf2ff;color:#2863b9;font-size:17px}
+.evidence-accordion-copy{display:grid;min-width:0;flex:1;gap:3px}
+.evidence-accordion-copy strong{color:#172b4d;font-size:13px;font-weight:650}
+.evidence-accordion-copy small{color:#748198;font-size:11px;font-weight:400;line-height:1.45}
+.evidence-accordion-meta{display:flex;flex:none;align-items:center;gap:10px;color:#58708f}
+.evidence-accordion-count{padding:4px 9px;border:1px solid #e5eaf1;border-radius:999px;background:#f8fafc;color:#66758b;font-size:10px;font-weight:500;white-space:nowrap}
+.evidence-accordion-count{border-color:#d5e5ff;background:#eff6ff;color:#245cae}
+.evidence-accordion-chevron{font-size:13px;transition:transform .22s ease}
+.evidence-accordion[data-open="true"] .evidence-accordion-chevron{transform:rotate(180deg)}
+.evidence-accordion-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ease,border-color .2s ease,visibility 0s linear .28s;border-top:1px solid transparent}
+.evidence-accordion[data-open="true"] .evidence-accordion-panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .28s ease,border-color .2s ease,visibility 0s;border-top-color:#edf0f5}
+.evidence-accordion-inner{min-height:0;overflow:hidden;padding:0 18px;opacity:0;transition:padding .28s ease,opacity .2s ease}
+.evidence-accordion[data-open="true"] .evidence-accordion-inner{padding:18px;opacity:1}
+.evidence-accordion .complaint-edit-evidence-upload{margin:0}
+.evidence-field-label{display:block;margin-bottom:7px;color:#44546a;font-size:11px;font-weight:650}
+.evidence-dropzone{position:relative;display:flex;min-height:122px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:15px;border:1px dashed #cbd7e6;border-radius:10px;background:#fbfdff;color:#66758b;text-align:center;cursor:pointer;transition:border-color .16s ease,background .16s ease}
+.evidence-dropzone:hover,.evidence-dropzone.is-dragging{border-color:#4c83d5;background:#f2f7ff}
+.evidence-dropzone>i{color:#3973c5;font-size:22px}
+.evidence-dropzone>span{font-size:11px}.evidence-dropzone>span strong{color:#245cae;font-weight:650}
+.evidence-dropzone>small{color:#8b97a8;font-size:10px}
+.evidence-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.evidence-file-input:focus-visible+.bi{outline:2px solid #3973c5}
+.evidence-selected-file{max-width:100%;overflow:hidden;color:#285ca5;text-overflow:ellipsis;white-space:nowrap}
+.pl-evidence-accordion .pl-review-field-grid{margin:0;align-items:start}
+.pl-evidence-accordion .pl-review-field{min-width:0}
+.pl-evidence-accordion .pl-review-field>span,.pl-evidence-accordion .pl-evidence-label{display:block;margin-bottom:7px;color:#44546a;font-size:11px;font-weight:600}
+.pl-evidence-accordion .evidence-dropzone-wrap{display:block}
+.pl-evidence-accordion .evidence-dropzone{min-height:122px;margin:0;font-weight:400}
+.pl-evidence-accordion input[type="url"],.pl-evidence-accordion input[type="text"],.pl-evidence-accordion select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #dce4ee;border-radius:8px;background:#fff;color:#263950;font:400 12px 'Poppins',Inter,system-ui,sans-serif}
+.pl-evidence-accordion textarea:focus,.pl-evidence-accordion input:focus,.pl-evidence-accordion select:focus{border-color:#8ba8eb;outline:0;box-shadow:0 0 0 3px rgba(36,88,198,.1)}
+@media(max-width:575px){.evidence-accordion-trigger{min-height:70px;gap:10px;padding:13px}.evidence-accordion-copy small{font-size:10px}.evidence-accordion-meta{gap:6px}.evidence-accordion-inner,.evidence-accordion[data-open="true"] .evidence-accordion-inner{padding-left:13px;padding-right:13px}}
+@media(prefers-reduced-motion:reduce){.evidence-accordion-panel,.evidence-accordion-inner,.evidence-accordion-chevron{transition:none}}
+
+}

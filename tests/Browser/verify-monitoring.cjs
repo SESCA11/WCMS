@@ -1,0 +1,92 @@
+const {chromium}=require(process.env.WCMS_PLAYWRIGHT || 'playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const base='http://127.0.0.1:8098'; // Disposable prepare-ui.php fixtures only.
+const dir='storage/app/ui-review/monitoring';
+fs.mkdirSync(dir,{recursive:true});
+(async()=>{
+    const browser=await chromium.launch({headless:true});
+    const report=[],errors=[];
+    try {
+        const page=await browser.newPage({viewport:{width:1440,height:1000},locale:'id-ID',reducedMotion:'reduce'});
+        page.on('pageerror',e=>errors.push(e.message));
+        await page.goto(base+'/login');
+        await page.locator('input').first().fill('3pl@wcms.test');
+        await page.locator('input[type=password]').fill('test123');
+        await Promise.all([page.waitForURL('**/dashboard'),page.locator('button[type=submit]').click()]);
+        await page.goto(base+'/3pl/monitoring');
+        for(const width of [1920,1440,1366,1024,768,390,360]) {
+            await page.setViewportSize({width,height:1000});
+            await page.evaluate(()=>document.fonts.ready);
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+            const row=page.locator('.wcms-monitor-table tbody tr').first();
+            const action=row.locator('td').last();
+            assert.equal(await action.evaluate(e=>getComputedStyle(e).position),'static');
+            const table=page.locator('.wcms-monitor-table-wrap');
+            await table.evaluate(e=>e.scrollLeft=e.scrollWidth);
+            await row.locator('[data-bs-target="#plMonitoringUpdateModal"]').click();
+            const modal=page.locator('#plMonitoringUpdateModal');
+            await modal.waitFor({state:'visible'});
+            assert(await modal.evaluate(e=>e.scrollWidth<=innerWidth));
+            const title=await page.locator('#plMonitoringUpdateTitle').evaluate(e=>({fg:getComputedStyle(e).color,bg:getComputedStyle(e.closest('.modal-header')).backgroundColor}));
+            assert.equal(title.fg,'rgb(20, 43, 80)');
+            assert.equal(title.bg,'rgb(255, 255, 255)');
+            assert.equal(await page.locator('#plMonitorTicket').inputValue(),await row.locator('.wcms-monitor-ticket').innerText());
+            await page.screenshot({path:`${dir}/modal-${width}.png`});
+            await page.locator('#plMonitorAction').selectOption('Lainnya');
+            assert(await page.locator('[data-monitor-other-wrap]').isVisible());
+            await modal.locator('[data-bs-dismiss=modal]').first().click();
+            await modal.waitFor({state:'hidden'});
+            await row.locator('[data-bs-target="#plMonitoringUpdateModal"]').click();
+            assert(!await page.locator('[data-monitor-other-wrap]').isVisible());
+            assert.equal(await page.locator('#plMonitorOther').evaluate(e=>e.required),false);
+            await page.keyboard.press('Escape');
+            await modal.waitFor({state:'hidden'});
+            await table.evaluate(e=>e.scrollLeft=0);
+            await page.screenshot({path:`${dir}/page-${width}.png`,fullPage:true});
+            report.push({width,pageOverflow:false,actionOverlap:false,modalContrast:'passed',modalReset:'passed'});
+        }
+        await page.setViewportSize({width:1440,height:1000});
+        await page.locator('#monitor-search').fill('NO-SUCH-TICKET-UI');
+        await Promise.all([page.waitForNavigation(),page.getByRole('button',{name:'Terapkan Filter'}).click()]);
+        assert(await page.getByRole('heading',{name:'Tidak ada complaint yang cocok'}).isVisible());
+        await page.getByRole('link',{name:'Reset Filter',exact:true}).click();
+        await page.locator('#monitor-status').selectOption('Perlu Revisi');
+        await Promise.all([page.waitForNavigation(),page.getByRole('button',{name:'Terapkan Filter'}).click()]);
+        assert.equal(new URL(page.url()).searchParams.get('status'),'Perlu Revisi');
+        assert.equal(await page.locator('.wcms-monitor-ticket').count(),1);
+        const download=page.waitForEvent('download');
+        await page.getByRole('link',{name:'Export Excel'}).click();
+        assert.match((await download).suggestedFilename(),/\.xlsx$/);
+        report.push({filter:'passed',emptyState:'passed',filteredExport:'passed'});
+        // Use ticket 3 through the existing acceptance flow to test a real monitoring update.
+        await page.goto(base+'/3pl/complaints/3/review');
+        const accept=page.getByRole('button',{name:'Tangani Complaint'});
+        if(await accept.isVisible()) await Promise.all([page.waitForNavigation(),accept.click()]);
+        await page.goto(base+'/3pl/monitoring?search=WCM-UI-00003');
+        await page.locator('[data-bs-target="#plMonitoringUpdateModal"]').click();
+        await page.locator('#plMonitorAction').selectOption('Pengecekan Gudang');
+        await page.locator('#plMonitorResult').fill('Paket diperiksa melalui uji monitoring dan bukti 3PL.');
+        await page.locator('#plMonitorEvidence').setInputFiles({name:'bukti-monitoring.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII=','base64')});
+        assert(await page.locator('[data-monitor-evidence-preview] img').isVisible());
+        await page.locator('#plMonitoringUpdateModal button[type=submit]').click();
+        await page.locator('[data-wcms-confirm-dialog]').waitFor({state:'visible'});
+        await page.locator('[data-wcms-confirm-cancel]').click();
+        assert.match(await page.locator('#plMonitorResult').inputValue(),/Paket diperiksa/);
+        await page.locator('#plMonitoringUpdateModal button[type=submit]').click();
+        await Promise.all([page.waitForNavigation(),page.locator('[data-wcms-confirm-accept]').click()]);
+        assert.equal(new URL(page.url()).pathname,'/3pl/monitoring');
+        await page.goto(base+'/3pl/complaints/3/review');
+        assert.match(await page.locator('.wcms-content').innerText(),/Paket diperiksa melalui uji monitoring/);
+        report.push({updateWithEvidence:'passed',confirmationCancel:'passed'});
+        await page.goto(base+'/3pl/complaints');
+        assert(await page.locator('.pl-task-list-table').isVisible());
+        assert.equal(await page.locator('link[href$="3pl-monitoring.css"]').count(),0);
+        assert.deepEqual(errors,[]);
+        report.push({taskPageUnaffected:true,jsErrors:errors});
+    } finally {
+        await browser.close();
+        fs.writeFileSync(`${dir}/results.json`,JSON.stringify(report,null,2));
+    }
+    console.log(JSON.stringify(report,null,2));
+})().catch(e=>{console.error(e);process.exit(1)});

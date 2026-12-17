@@ -1,0 +1,240 @@
+:root {
+    --navy: #172d55;
+    --blue: #246bfd;
+    --yellow: #f1ff5e;
+    --ink: #172d55;
+    --muted: #68758b;
+    --bg: #f5f7fb;
+}
+
+body { background: var(--bg); color: #24334d; }
+body.wcms-app {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    margin: 0;
+}
+.wcms-shell { min-height: 100vh; background: var(--bg); }
+.wcms-app .wcms-shell { width: 100%; min-width: 0; }
+.wcms-side {
+    background: var(--navy);
+    box-shadow: 3px 0 16px rgba(23, 45, 85, .08);
+}
+.wcms-shell .wcms-side { background: var(--navy); }
+.wcms-shell--cs .wcms-side,
+.wcms-shell--vm .wcms-side,
+.wcms-shell--3pl .wcms-side { background: var(--navy); }
+.wcms-nav a { border-radius: 9px; transition: background-color .16s ease, color .16s ease; }
+.wcms-nav a:hover { background: rgba(255,255,255,.1); }
+.wcms-nav a.active { background: var(--blue); color: #fff; }
+.wcms-shell--3pl .wcms-nav a.active { background: var(--blue); box-shadow: none; }
+.wcms-nav-badge { background: var(--yellow); color: var(--navy); }
+.wcms-notification-menu { position: relative; }
+.wcms-notification-dropdown {
+    position: absolute;
+    z-index: 1060;
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    display: none;
+}
+.wcms-notification-dropdown.show { display: block; }
+.wcms-top {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    min-width: 0;
+    border-bottom-color: #e4e9f2;
+    box-shadow: 0 2px 8px rgba(23,45,85,.035);
+}
+.wcms-top-actions {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+.wcms-content { min-width: 0; }
+.wcms-app .table-responsive { max-width: 100%; overflow-x: auto; }
+.wcms-header-page-title, .page-title, .section-title { color: var(--navy); }
+
+/* Keep dashboard and navigation symbols visible when the external icon font is offline. */
+.wcms-icons-fallback .bi::before {
+    display: inline-block;
+    font-family: Arial, sans-serif !important;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+}
+.wcms-icons-fallback .bi-layout-sidebar-inset::before,
+.wcms-icons-fallback .bi-list::before { content: "☰"; }
+.wcms-icons-fallback .bi-bell::before,
+.wcms-icons-fallback .bi-bell-fill::before { content: "🔔"; }
+.wcms-icons-fallback .bi-box-arrow-right::before { content: "⇥"; }
+.wcms-icons-fallback .bi-person-circle::before { content: "●"; }
+.wcms-icons-fallback .bi-arrow-right::before { content: "→"; }
+.wcms-icons-fallback .bi-arrow-up-right::before { content: "↗"; }
+.wcms-icons-fallback .bi-plus-lg::before { content: "+"; }
+.wcms-icons-fallback .bi-ticket-perforated::before,
+.wcms-icons-fallback .bi-inbox::before { content: "▤"; }
+.wcms-icons-fallback .bi-hourglass-split::before { content: "⌛"; }
+.wcms-icons-fallback .bi-telephone-forward::before,
+.wcms-icons-fallback .bi-telephone::before { content: "☎"; }
+.wcms-icons-fallback .bi-check2-circle::before,
+.wcms-icons-fallback .bi-check-circle-fill::before,
+.wcms-icons-fallback .bi-check2-square::before { content: "✓"; }
+.wcms-icons-fallback .bi-calendar3::before { content: "▦"; }
+.wcms-icons-fallback .bi-grid-1x2-fill::before { content: "▦"; }
+.wcms-icons-fallback .bi-clipboard2-check::before { content: "☑"; }
+.wcms-icons-fallback .bi-graph-up::before { content: "⌁"; }
+.wcms-icons-fallback .bi-pie-chart::before { content: "◔"; }
+.wcms-icons-fallback .bi-bar-chart::before { content: "▥"; }
+.wcms-icons-fallback .bi-truck::before { content: "▰"; }
+.wcms-icons-fallback .bi-shield-check::before { content: "◇"; }
+.wcms-icons-fallback .bi-arrow-right-circle::before { content: "⊙"; }
+.wcms-icons-fallback .bi-arrow-repeat::before { content: "↻"; }
+.wcms-icons-fallback .bi-lightning-charge::before { content: "ϟ"; }
+.wcms-icons-fallback .bi-tools::before { content: "⚒"; }
+.wcms-icons-fallback .bi-alarm::before,
+.wcms-icons-fallback .bi-clock::before,
+.wcms-icons-fallback .bi-clock-history::before { content: "◷"; }
+.wcms-icons-fallback .bi-exclamation-circle::before { content: "!"; }
+.wcms-icons-fallback .bi-activity::before { content: "⌁"; }
+.wcms-icons-fallback .bi-chevron-down::before { content: "⌄"; }
+.wcms-icons-fallback .bi-file-earmark-spreadsheet::before { content: "▧"; }
+.wcms-icons-fallback .bi-images::before { content: "▧"; }
+.wcms-icons-fallback .bi-people::before { content: "●●"; }
+.wcms-icons-fallback .bi-plus-square::before { content: "⊞"; }
+
+.wcms-content .card,
+.wcms-content .panel,
+.wcms-content .stat-card,
+.wcms-content .cs-panel,
+.wcms-content .pl-dashboard-panel,
+.wcms-content .vm-dashboard-hero,
+.wcms-content .cs-stat-card,
+.wcms-content .pl-stat-card {
+    border: 1px solid #e7ebf2;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(23,45,85,.045);
+}
+.wcms-content .vm-dashboard-hero {
+    background: var(--navy);
+    color: #fff;
+}
+.wcms-content .pl-dashboard-hero {
+    background: var(--navy);
+    color: #fff;
+}
+.wcms-content :is(.vm-dashboard-hero-orbit,.pl-dashboard-orb) { display: none; }
+.wcms-content :is(.vm-dashboard-meta span,.pl-dashboard-meta span) {
+    border-color: rgba(255,255,255,.2);
+    background: rgba(255,255,255,.08);
+    backdrop-filter: none;
+}
+.wcms-shell :is(.wcms-top,.wcms-content) { backdrop-filter: none; }
+.wcms-content .vm-dashboard-hero :is(h1,h2,h3,p,.eyebrow) { color: inherit; }
+.wcms-content .btn-primary,
+.wcms-content .btn-wahana {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+.wcms-content .btn-primary:hover,
+.wcms-content .btn-wahana:hover { background: #1558e8; border-color: #1558e8; }
+.wcms-content :is(.form-control,.form-select) {
+    min-width: 0;
+    border-color: #d9e1ed;
+    border-radius: 8px;
+}
+.wcms-content :is(.form-control,.form-select):focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 .2rem rgba(36,107,253,.14);
+}
+.wcms-content .table { --bs-table-bg: transparent; margin-bottom: 0; }
+.wcms-content .table thead th {
+    background: #f7f9fc;
+    color: #68758b;
+    font-weight: 650;
+    white-space: nowrap;
+}
+.wcms-content .table tbody tr:last-child > * { border-bottom-width: 0; }
+.wcms-content :is(.badge-status,.status-badge) { font-weight: 600; }
+.wcms-content .priority-critical { background: #fee8e7; color: #b42318; }
+.wcms-content .priority-high { background: #fff0dc; color: #a35300; }
+.wcms-content .priority-medium { background: #e8f0ff; color: #2456b5; }
+.wcms-content .priority-low { background: #eef1f5; color: #596579; }
+.wcms-shell--3pl .wcms-nav a.active {
+    background: var(--blue);
+    color: #fff;
+}
+.wcms-shell--3pl .wcms-nav a.active > i { color: #fff; }
+
+@media (max-width: 767.98px) {
+    .wcms-top { position: sticky; padding-inline: 14px; }
+    .wcms-content { padding: 18px 14px; }
+    .wcms-content .table-responsive { max-width: 100%; }
+    .wcms-content :is(.card,.panel,.stat-card,.cs-panel,.pl-dashboard-panel,.cs-stat-card,.pl-stat-card) {
+        max-width: 100%;
+    }
+}
+
+/* Keep dashboard sidebars viewport-height and let dashboard content fill its workspace. */
+@media (min-width: 768px) {
+    body.wcms-app[data-live-route="dashboard"] :is(.wcms-shell--vm, .wcms-shell--cs, .wcms-shell--3pl) .wcms-side {
+        align-self: flex-start;
+        height: 100vh;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+    body.wcms-app[data-live-route="dashboard"] :is(.wcms-shell--vm, .wcms-shell--cs, .wcms-shell--3pl) .wcms-content {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wcms-shell *, .wcms-shell *::before, .wcms-shell *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Shared workflow status palette across role dashboards, lists, detail pages and history. */
+.wcms-status--new,
+.pl-complaint-status--new,
+.complaint-status-pill--new,
+.monitoring-status-new,
+.vm-status--new,
+.vm-monitoring-status--new,
+.wcms-report-status-badge.wcms-status--new { border-color:#b9e4c9!important;background:#e9f8ee!important;color:#176b3b!important; }
+.wcms-status--handling,
+.pl-complaint-status--working,
+.complaint-status-pill--handling,
+.monitoring-status-handling,
+.vm-status--handling,
+.vm-monitoring-status--handling { border-color:#c8dcff!important;background:#edf4ff!important;color:#2456a5!important; }
+.wcms-status--review,
+.pl-complaint-status--review,
+.review-status-badge--review,
+.monitoring-status-review,
+.vm-status--review,
+.vm-monitoring-status--review { border-color:#f5d58b!important;background:#fff6df!important;color:#875900!important; }
+.wcms-status--revision,
+.pl-complaint-status--revision,
+.complaint-status-pill--revision,
+.monitoring-status-revision,
+.review-status-badge--revision,
+.vm-status--revision,
+.vm-monitoring-status--revision { border-color:#f2bfc1!important;background:#fff0f0!important;color:#a72d35!important; }
+.wcms-status--closed,
+.pl-complaint-status--closed,
+.complaint-status-pill--closed,
+.monitoring-status-closed,
+.review-status-badge--closed,
+.vm-status--closing,
+.vm-monitoring-status--close,
+.wcms-3pl-history-status { border-color:#cbd5df!important;background:#edf1f5!important;color:#45566c!important; }
+.pl-complaint-status--working>i { background:#3475d1!important; }
+.pl-complaint-status--new>i { background:#25a45c!important; }

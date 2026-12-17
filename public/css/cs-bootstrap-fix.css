@@ -1,0 +1,294 @@
+/* CS-only Bootstrap alignment layer.
+ * Keep this file unlayered and load it last: Bootstrap is also unlayered,
+ * while several legacy CS skins use @layer and otherwise lose the cascade.
+ */
+.wcms-shell--cs {
+    --cs-surface: #fff;
+    --cs-canvas: #f5f7fb;
+    --cs-border: #e4eaf3;
+    --cs-ink: #10254a;
+    --cs-muted-ink: #71809a;
+    --cs-primary: #2458c6;
+}
+
+.wcms-shell--cs .wcms-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding: 30px clamp(16px, 3vw, 34px) 42px;
+}
+
+.wcms-shell--cs .panel,
+.wcms-shell--cs .card,
+.wcms-shell--cs .cs-panel,
+.wcms-shell--cs .cs-ticket-panel,
+.wcms-shell--cs .complaint-create-card,
+.wcms-shell--cs .complaint-detail-panel,
+.wcms-shell--cs .complaint-detail-workflow {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--cs-border);
+    border-radius: 16px;
+    background: var(--cs-surface);
+    box-shadow: 0 8px 26px rgba(16, 37, 74, .055);
+}
+
+.wcms-shell--cs .btn {
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+.wcms-shell--cs .btn-sm {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.wcms-shell--cs .btn-primary,
+.wcms-shell--cs .btn-wahana,
+.wcms-shell--cs .cs-create-button {
+    border-color: var(--cs-primary);
+    background: var(--cs-primary);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(36, 88, 198, .16);
+}
+
+.wcms-shell--cs .btn-primary:hover,
+.wcms-shell--cs .btn-wahana:hover,
+.wcms-shell--cs .cs-create-button:hover {
+    border-color: #1c49ad;
+    background: #1c49ad;
+    color: #fff;
+}
+
+.wcms-shell--cs .form-control,
+.wcms-shell--cs .form-select,
+.wcms-shell--cs .input-group-text {
+    min-height: 42px;
+    border-color: #dce4ef;
+    border-radius: 9px;
+    color: #30415c;
+    font-size: 12px;
+}
+
+.wcms-shell--cs textarea.form-control {
+    min-height: 112px;
+}
+
+.wcms-shell--cs .form-control:focus,
+.wcms-shell--cs .form-select:focus {
+    border-color: #7fa9ef;
+    box-shadow: 0 0 0 .2rem rgba(36, 88, 198, .13);
+}
+
+.wcms-shell--cs .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.wcms-shell--cs .table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #edf0f5;
+    min-width: 760px;
+    margin-bottom: 0;
+    color: #52627a;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.wcms-shell--cs .table > :not(caption) > * > * {
+    padding: 12px 13px;
+    border-bottom-width: 1px;
+    vertical-align: middle;
+}
+
+.wcms-shell--cs .table thead th {
+    background: #f8faff;
+    color: #65758d;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .04em;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.wcms-shell--cs .table tbody tr:hover {
+    --bs-table-accent-bg: #f8faff;
+}
+
+.wcms-shell--cs .table td,
+.wcms-shell--cs .table th {
+    overflow-wrap: anywhere;
+}
+
+.wcms-shell--cs .pagination {
+    gap: 5px;
+    margin: 18px 0 0;
+}
+
+.wcms-shell--cs .pagination .page-link {
+    display: inline-flex;
+    min-width: 34px;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0e7f0;
+    border-radius: 8px;
+    color: #536987;
+    font-size: 11px;
+}
+
+.wcms-shell--cs .pagination .page-item.active .page-link {
+    border-color: var(--cs-primary);
+    background: var(--cs-primary);
+    color: #fff;
+}
+
+.wcms-shell--cs .badge,
+.wcms-shell--cs .badge-status {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+.wcms-shell--cs .alert {
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* Keep Bootstrap Icons and inline SVG icons in separate, fixed boxes. */
+.wcms-shell--cs :is(.bi, [class^="bi-"], [class*=" bi-"])::before {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    vertical-align: -.125em;
+}
+
+.wcms-shell--cs :is(.btn, .complaint-action-icon, .monitoring-action-button,
+    .wcms-notification-link, .wcms-header-logout button, .wcms-sidebar-toggle)
+    > :is(.bi, .lucide-icon) {
+    display: inline-flex;
+    width: 1.1em;
+    height: 1.1em;
+    flex: 0 0 1.1em;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.wcms-shell--cs .lucide-icon {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wcms-shell--cs .complaint-row-actions,
+.wcms-shell--cs .monitoring-actions,
+.wcms-shell--cs .vm-ticket-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: max-content;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.wcms-shell--cs :is(.complaint-row-actions, .monitoring-actions,
+    .vm-ticket-card-actions) > form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.wcms-shell--cs :is(.complaint-action-icon, .monitoring-action-button) {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #e0e7f0;
+    border-radius: 9px;
+    background: #fff;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.wcms-shell--cs :is(.complaint-action-icon, .monitoring-action-button):hover {
+    border-color: #cbd9f1;
+    background: #f3f7ff;
+    color: var(--cs-primary);
+}
+
+.wcms-shell--cs .wcms-icons-fallback .bi::before {
+    content: "•";
+    font-family: inherit;
+    font-size: .9em;
+}
+
+.wcms-shell--cs .modal-content {
+    overflow: hidden;
+    border: 1px solid var(--cs-border);
+    border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(16, 37, 74, .18);
+}
+
+.wcms-shell--cs .modal-header,
+.wcms-shell--cs .modal-footer {
+    border-color: #edf0f5;
+}
+
+@media (max-width: 767.98px) {
+    .wcms-shell--cs .wcms-content {
+        padding: 22px 14px 32px;
+    }
+
+    .wcms-shell--cs .btn {
+        min-height: 38px;
+    }
+
+    .wcms-shell--cs .table {
+        min-width: 700px;
+    }
+
+    .wcms-shell--cs .table > :not(caption) > * > * {
+        padding: 10px 11px;
+    }
+
+    .wcms-shell--cs :is(.complaint-row-actions, .monitoring-actions,
+        .vm-ticket-card-actions) { gap: 5px; }
+
+    .wcms-shell--cs :is(.complaint-action-icon, .monitoring-action-button) {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .wcms-shell--cs .modal-dialog {
+        margin: 12px;
+    }
+}

@@ -1,0 +1,406 @@
+/* VM modern Bootstrap skin.
+ * This file is intentionally unlayered and loaded last so framework defaults
+ * cannot override the VM workspace geometry. No workflow or data rules live here.
+ */
+.wcms-shell--vm {
+    --vm-modern-navy: #2c2955;
+    --vm-modern-blue: #4c5fb1;
+    --vm-modern-blue-deep: #373f8f;
+    --vm-modern-yellow: #f9f194;
+    --vm-modern-green: #cdd582;
+    --vm-modern-ink: #24324d;
+    --vm-modern-muted: #72809a;
+    --vm-modern-line: #e3e8f1;
+    --vm-modern-canvas: #f5f7fb;
+    --vm-modern-surface: #fff;
+    background: var(--vm-modern-canvas);
+}
+
+.wcms-shell--vm .wcms-main {
+    min-width: 0;
+    background:
+        radial-gradient(circle at 92% 0%, rgba(76, 95, 177, .08), transparent 25rem),
+        var(--vm-modern-canvas);
+}
+
+.wcms-shell--vm .wcms-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 1680px;
+    margin-inline: auto;
+    padding: clamp(22px, 3vw, 36px) clamp(16px, 3vw, 38px) 48px;
+}
+
+.wcms-shell--vm .wcms-top {
+    border-bottom: 1px solid rgba(227, 232, 241, .9);
+    background: rgba(255, 255, 255, .86);
+    box-shadow: 0 8px 28px rgba(44, 41, 85, .06);
+    backdrop-filter: blur(18px) saturate(130%);
+}
+
+.wcms-shell--vm .wcms-sidebar-toggle,
+.wcms-shell--vm .wcms-notification-link,
+.wcms-shell--vm .wcms-header-logout button {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--vm-modern-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--vm-modern-navy);
+    line-height: 1;
+}
+
+.wcms-shell--vm .wcms-sidebar-toggle:hover,
+.wcms-shell--vm .wcms-notification-link:hover,
+.wcms-shell--vm .wcms-header-logout button:hover {
+    border-color: #cbd5ee;
+    background: #f4f6ff;
+    color: var(--vm-modern-blue);
+}
+
+.wcms-shell--vm .panel,
+.wcms-shell--vm .card,
+.wcms-shell--vm .vm-dashboard-panel,
+.wcms-shell--vm .vm-dashboard-kpi,
+.wcms-shell--vm .vm-monitoring-kpi,
+.wcms-shell--vm .vm-ticket-list-panel,
+.wcms-shell--vm .vm-activity-history-panel,
+.wcms-shell--vm .wcms-report-panel,
+.wcms-shell--vm .wcms-vendor-performance {
+    min-width: 0;
+    border: 1px solid var(--vm-modern-line);
+    border-radius: 18px;
+    background: var(--vm-modern-surface);
+    box-shadow: 0 10px 30px rgba(44, 41, 85, .055);
+}
+
+.wcms-shell--vm .btn {
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.25;
+    white-space: normal;
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.wcms-shell--vm .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.wcms-shell--vm .btn-primary,
+.wcms-shell--vm .btn-wahana,
+.wcms-shell--vm .vm-monitoring-apply {
+    border-color: var(--vm-modern-blue);
+    background: linear-gradient(135deg, var(--vm-modern-blue), var(--vm-modern-blue-deep));
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(76, 95, 177, .2);
+}
+
+.wcms-shell--vm .btn-primary:hover,
+.wcms-shell--vm .btn-wahana:hover,
+.wcms-shell--vm .vm-monitoring-apply:hover {
+    border-color: var(--vm-modern-blue-deep);
+    background: var(--vm-modern-blue-deep);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(76, 95, 177, .27);
+}
+
+.wcms-shell--vm :is(.form-control, .form-select, .input-group-text,
+    .vm-monitoring-filterbar input, .vm-monitoring-filterbar select,
+    .vm-ticket-filters input, .vm-ticket-filters select) {
+    min-height: 44px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--vm-modern-ink);
+    font-size: 12px;
+    box-shadow: 0 1px 0 rgba(44, 41, 85, .02);
+}
+
+.wcms-shell--vm :is(.form-control, .form-select, input, select, textarea):focus {
+    border-color: #8290d2;
+    outline: 0;
+    box-shadow: 0 0 0 .22rem rgba(76, 95, 177, .14);
+}
+
+.wcms-shell--vm textarea.form-control { min-height: 118px; }
+
+.wcms-shell--vm :is(.vm-monitoring-filterbar, .vm-ticket-filters,
+    .vm-threepl-ticket-filters, .monitoring-filter) {
+    min-width: 0;
+    border: 1px solid var(--vm-modern-line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fbfcff, #f7f9fd);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+.wcms-shell--vm .vm-monitoring-filterbar,
+.wcms-shell--vm .vm-ticket-filters {
+    padding: 16px;
+}
+
+.wcms-shell--vm :is(.vm-monitoring-filterbar label, .vm-ticket-filters label) {
+    color: #5e6d86;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.wcms-shell--vm :is(.vm-monitoring-filterbar label span, .vm-ticket-filters label > span) {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.wcms-shell--vm :is(.table-responsive, .monitoring-table-wrap,
+    .vm-monitoring-table-wrap, .vm-ticket-list-table-wrap,
+    .wcms-report-table-wrap) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.wcms-shell--vm :is(.table, .monitoring-table, .vm-monitoring-table,
+    .vm-ticket-list-table, .wcms-report-table) {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #edf1f6;
+    color: #52627b;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.wcms-shell--vm :is(.table thead th, .monitoring-table thead th,
+    .vm-monitoring-table thead th, .vm-ticket-list-table thead th,
+    .wcms-report-table thead th) {
+    background: #f7f9fd;
+    color: #64728a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .045em;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.wcms-shell--vm :is(.table > :not(caption) > * > *, .monitoring-table > :not(caption) > * > *,
+    .vm-monitoring-table > :not(caption) > * > *, .vm-ticket-list-table > :not(caption) > * > *) {
+    padding: 12px 13px;
+    vertical-align: middle;
+}
+
+/* Keluhan dari VM dan CS: one stable column contract for header and rows. */
+.wcms-shell--vm .vm-ticket-list-table--standard {
+    width: 100%;
+    min-width: 1120px;
+    table-layout: fixed;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard col.vm-ticket-col-waybill-3pl { width: 20%; }
+.wcms-shell--vm .vm-ticket-list-table--standard col.vm-ticket-col-category { width: 18%; }
+.wcms-shell--vm .vm-ticket-list-table--standard col.vm-ticket-col-source { width: 12%; }
+.wcms-shell--vm .vm-ticket-list-table--standard col.vm-ticket-col-vendor { width: 15%; }
+.wcms-shell--vm .vm-ticket-list-table--standard col.vm-ticket-col-status { width: 13%; }
+.wcms-shell--vm .vm-ticket-list-table--standard col.vm-ticket-col-actions { width: 22%; }
+
+.wcms-shell--vm .vm-ticket-list-table--standard > :is(thead, tbody) > tr > :is(th, td) {
+    box-sizing: border-box;
+    padding: 12px 14px;
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard > thead > tr > th {
+    height: 46px;
+    text-align: left;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard > tbody > tr > td {
+    height: 64px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-list-waybill--3pl,
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-list-ticket-ref {
+    white-space: nowrap;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-list-action-cell {
+    display: table-cell;
+    overflow: visible;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-card-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    min-width: max-content;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-card-actions > form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-card-actions .complaint-action-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-card-actions .vm-ticket-action-button {
+    width: auto;
+    min-width: 104px;
+    height: 36px;
+    min-height: 36px;
+    flex: 0 0 auto;
+    padding: 0 12px;
+    gap: 6px;
+    justify-content: center;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.wcms-shell--vm .vm-ticket-list-table--standard .vm-ticket-card-actions .vm-ticket-action-button > i {
+    flex: 0 0 1.1em;
+}
+
+.wcms-shell--vm :is(.table tbody tr:hover, .monitoring-table tbody tr:hover,
+    .vm-monitoring-table tbody tr:hover, .vm-ticket-list-table tbody tr:hover) {
+    background: #fafbff;
+}
+
+.wcms-shell--vm :is(.badge, .badge-status, .vm-ticket-list-status,
+    .vm-ticket-source-badge, .vm-priority-recommendation) {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+.wcms-shell--vm :is(.complaint-row-actions, .monitoring-actions,
+    .vm-ticket-card-actions, .vm-ticket-list-action-cell) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: max-content;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.wcms-shell--vm :is(.complaint-row-actions, .monitoring-actions,
+    .vm-ticket-card-actions) > form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.wcms-shell--vm :is(.complaint-action-icon, .monitoring-action-button,
+    .vm-ticket-action-button, .user-icon-action) {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #dfe6f1;
+    border-radius: 9px;
+    background: #fff;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.wcms-shell--vm :is(.complaint-action-icon, .monitoring-action-button,
+    .vm-ticket-action-button, .user-icon-action):hover {
+    border-color: #c9d4ee;
+    background: #f1f4ff;
+    color: var(--vm-modern-blue);
+}
+
+.wcms-shell--vm :is(.modal-content, .dropdown-menu) {
+    overflow: hidden;
+    border: 1px solid var(--vm-modern-line);
+    border-radius: 16px;
+    box-shadow: 0 20px 55px rgba(44, 41, 85, .18);
+}
+
+.wcms-shell--vm :is(.modal-header, .modal-footer) { border-color: #edf1f6; }
+
+.wcms-shell--vm :is(.bi, [class^="bi-"], [class*=" bi-"])::before {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    vertical-align: -.125em;
+}
+
+.wcms-shell--vm :is(.btn, .complaint-action-icon, .monitoring-action-button,
+    .vm-ticket-action-button, .wcms-notification-link, .wcms-sidebar-toggle)
+    > :is(.bi, .lucide-icon) {
+    display: inline-flex;
+    width: 1.1em;
+    height: 1.1em;
+    flex: 0 0 1.1em;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    line-height: 1;
+}
+
+.wcms-shell--vm .lucide-icon {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 991.98px) {
+    .wcms-shell--vm .vm-monitoring-filterbar,
+    .wcms-shell--vm .vm-ticket-filters { gap: 10px; }
+}
+
+@media (max-width: 767.98px) {
+    .wcms-shell--vm .wcms-content { padding: 20px 14px 32px; }
+    .wcms-shell--vm :is(.table, .monitoring-table, .vm-monitoring-table,
+        .vm-ticket-list-table, .wcms-report-table) { min-width: 760px; }
+    .wcms-shell--vm :is(.complaint-row-actions, .monitoring-actions,
+        .vm-ticket-card-actions, .vm-ticket-list-action-cell) { gap: 5px; }
+    .wcms-shell--vm :is(.complaint-action-icon, .monitoring-action-button,
+        .vm-ticket-action-button, .user-icon-action) {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+    .wcms-shell--vm .modal-dialog { width: calc(100% - 1rem); margin: .5rem auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wcms-shell--vm *,
+    .wcms-shell--vm *::before,
+    .wcms-shell--vm *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+  

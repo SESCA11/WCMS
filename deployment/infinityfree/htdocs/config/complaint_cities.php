@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'Ambon', 'Ambarawa', 'Amlapura', 'Banda Aceh', 'Bandar Lampung', 'Bandung', 'Banjar',
+    'Banjarbaru', 'Banjarmasin', 'Banyuwangi', 'Batam', 'Batu', 'Bau-Bau', 'Bekasi', 'Bengkulu',
+    'Bima', 'Binjai', 'Bitung', 'Blitar', 'Bogor', 'Bojonegoro', 'Bondowoso', 'Bukittinggi',
+    'Ciamis', 'Cianjur', 'Cibinong', 'Cilegon', 'Cimahi', 'Cirebon', 'Denpasar', 'Depok',
+    'Dumai', 'Garut', 'Gianyar', 'Gorontalo', 'Gresik', 'Indramayu', 'Jakarta', 'Jakarta Timur', 'Jambi',
+    'Jayapura', 'Jember', 'Jepara', 'Karawang', 'Kebumen', 'Kediri', 'Kendal', 'Kendari',
+    'Klaten', 'Kudus', 'Kupang', 'Lamongan', 'Langsa', 'Lhokseumawe', 'Lubuklinggau', 'Madiun',
+    'Magelang', 'Makassar', 'Malang', 'Manado', 'Mataram', 'Medan', 'Metro', 'Mojokerto',
+    'Padang', 'Padang Panjang', 'Padang Sidempuan', 'Pagar Alam', 'Palangka Raya', 'Palembang',
+    'Palopo', 'Palu', 'Pangkalpinang', 'Parepare', 'Pasuruan', 'Payakumbuh', 'Pekalongan',
+    'pekanbaru', 'Pematangsiantar', 'Pontianak', 'Prabumulih', 'Probolinggo', 'Purwakarta',
+    'Purwokerto', 'Salatiga', 'Samarinda', 'Sampang', 'Sawahlunto', 'Semarang', 'Serang',
+    'Sibolga', 'Singkawang', 'Singaraja', 'Sleman', 'Solok', 'Sorong', 'Subang',
+    'Sukabumi', 'Sumedang', 'Surabaya', 'Surakarta', 'Tangerang', 'Tangerang Selatan', 'Tanjung Pinang',
+    'Tanjungbalai', 'Tarakan', 'Tasikmalaya', 'Tebing Tinggi', 'Tegal', 'Temanggung', 'Tidore',
+    'Tomohon', 'Yogyakarta', 'Bangkalan', 'Bantul', 'Banyumas', 'Batang', 'Belitung', 'Berau',
+    'Bintan', 'Bireuen', 'Bone', 'Brebes', 'Cilacap', 'Deli Serdang', 'Demak', 'Donggala',
+    'Enrekang', 'Flores Timur', 'Indragiri Hilir', 'Indragiri Hulu', 'Karo', 'Ketapang', 'Kolaka',
+    'Lombok Barat', 'Lombok Tengah', 'Lombok Timur', 'Majalengka', 'Maros', 'Musi Banyuasin',
+    'Nganjuk', 'Pati', 'Ponorogo', 'Probolinggo', 'Purworejo', 'Sidoarjo', 'Sukoharjo', 'Tabanan',
+    'Tapanuli Selatan', 'Tapanuli Utara', 'Toba', 'Tuban', 'Wonosobo',
+];

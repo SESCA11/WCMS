@@ -1,0 +1,63 @@
+/* Header notification control: lightweight Lucide bell with a precise hit area. */
+.wcms-app .wcms-notification-menu { display: inline-flex; align-items: center; }
+.wcms-app .wcms-notification-menu .wcms-notification-trigger {
+    position: relative;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #1C2B50;
+    line-height: 1;
+    transition: background-color .18s ease, color .18s ease;
+}
+.wcms-app .wcms-notification-menu .wcms-notification-trigger:hover,
+.wcms-app .wcms-notification-menu .wcms-notification-trigger:focus-visible {
+    background: rgba(28, 43, 80, .07);
+    color: #1C2B50;
+}
+.wcms-app .wcms-notification-menu .wcms-notification-trigger:focus-visible {
+    outline: 3px solid rgba(28, 43, 80, .16);
+    outline-offset: 2px;
+}
+.wcms-app .wcms-notification-menu .wcms-notification-trigger .wcms-notification-icon {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.wcms-app .wcms-notification-menu .wcms-notification-badge {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    display: grid;
+    min-width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #D64545;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+.wcms-app .wcms-notification-menu .wcms-notification-badge[hidden] { display: none; }
+.wcms-app .wcms-notification-menu + .wcms-quick-logout { display: inline-flex; align-items: center; }
+
+@media (max-width: 767.98px) {
+    .wcms-app .wcms-notification-menu .wcms-notification-trigger { width: 36px; height: 36px; flex-basis: 36px; }
+    .wcms-app .wcms-notification-menu .wcms-notification-icon { width: 20px; height: 20px; }
+    .wcms-app .wcms-notification-menu .wcms-notification-badge { top: 0; right: 0; }
+}

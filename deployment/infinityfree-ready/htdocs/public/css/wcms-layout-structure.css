@@ -1,0 +1,98 @@
+/* Global shell geometry. It only controls layout flow and scrolling. */
+.wcms-shell {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: stretch;
+    overflow: clip;
+}
+
+.wcms-shell .wcms-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    width: var(--wcms-sidebar-width, 272px);
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    flex: 0 0 var(--wcms-sidebar-width, 272px);
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Only the menu scrolls; logo, profile and sidebar footer stay visible. */
+.wcms-shell .wcms-nav {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.wcms-shell .wcms-main {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.wcms-shell .wcms-content {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-x: clip;
+}
+
+/* Keep the global chrome visually continuous while allowing long page content
+   and tables to scroll without moving the sidebar or topbar. */
+.wcms-shell .wcms-side { position: sticky; top: 0; align-self: flex-start; }
+.wcms-shell .wcms-top { position: sticky; top: 0; z-index: 1030; }
+.wcms-nav a[title="Tindak Lanjut Pelanggan"] > span { font-size: 0; }
+.wcms-nav a[title="Tindak Lanjut Pelanggan"] > span::after { content: 'Follow Up Customer'; font-size: 14px; }
+.wcms-nav a.wcms-followup-customer-link > span { font-size: 0; }
+.wcms-nav a.wcms-followup-customer-link > span::after { content: 'Follow Up Customer'; font-size: 14px; }
+
+.wcms-app-footer {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: auto;
+    padding: 9px var(--wcms-page-padding, 32px);
+    border-top: 1px solid var(--wcms-border, #e3eaf4);
+    background: var(--wcms-surface, #fff);
+    color: var(--wcms-secondary, #64748b);
+    font-size: 10px;
+    line-height: 1.3;
+}
+.wcms-app-footer span:nth-child(2) { color: var(--wcms-primary, #2858c7); }
+
+@media (max-width: 767.98px) {
+    .wcms-shell .wcms-side {
+        position: fixed;
+        z-index: 1040;
+        width: min(280px, 85vw);
+        height: 100dvh;
+        flex-basis: auto;
+    }
+    .wcms-shell .wcms-main { min-height: 100dvh; }
+    .wcms-app-footer {
+        justify-content: center;
+        padding-inline: 16px;
+    }
+}
+
+@media (min-width: 768px) {
+    .wcms-shell.wcms-sidebar-collapsed .wcms-side {
+        width: 80px;
+        flex-basis: 80px;
+    }
+}

@@ -1,0 +1,51 @@
+/* Shared WCMS form language: Bootstrap-compatible, compact and accessible. */
+.wcms-content form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-control, .form-select) {
+    min-height: 42px;
+    border-color: #d8e1ed;
+    border-radius: 10px;
+    color: #1f3555;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(28, 55, 92, .025);
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.wcms-content form textarea.form-control { min-height: 112px; line-height: 1.55; }
+.wcms-content form :is(input, select, textarea):focus {
+    border-color: #356dcc;
+    box-shadow: 0 0 0 .2rem rgba(53, 109, 204, .14);
+}
+.wcms-content form label.form-label,
+.wcms-content form .complaint-field > label,
+.wcms-content form .wcms-form-field > label {
+    margin-bottom: 7px;
+    color: #263f63;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .01em;
+}
+.wcms-content form label span.text-danger,
+.wcms-content form label > span:first-of-type { color: #c84640 !important; font-weight: 800; }
+.wcms-content form .invalid-feedback,
+.wcms-content form .wcms-field-error {
+    display: block;
+    margin-top: 5px;
+    color: #c23636;
+    font-size: 11px;
+    line-height: 1.45;
+}
+.wcms-content form :is(.form-control, .form-select).is-invalid,
+.wcms-content form.was-validated :is(.form-control, .form-select):invalid {
+    border-color: #d64545;
+    background-image: none;
+    box-shadow: 0 0 0 .18rem rgba(214, 69, 69, .10);
+}
+.wcms-content form :is(.form-control, .form-select).is-invalid:focus { border-color: #b92e2e; box-shadow: 0 0 0 .2rem rgba(214, 69, 69, .16); }
+.wcms-content form .form-check-input.is-invalid ~ .form-check-label { color: #b92e2e; }
+.wcms-content form[aria-busy="true"] { cursor: progress; }
+.wcms-content form[aria-busy="true"] button[type="submit"] { cursor: wait; }
+.wcms-content form .btn { min-height: 40px; border-radius: 9px; font-weight: 700; }
+.wcms-content form .row,
+.wcms-content form .complaint-fields { row-gap: 18px; }
+@media (max-width: 767.98px) {
+    .wcms-content form :is(input, select, textarea, .form-control, .form-select) { min-height: 44px; }
+    .wcms-content form textarea.form-control { min-height: 126px; }
+}

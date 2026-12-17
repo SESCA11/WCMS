@@ -1,0 +1,34 @@
+{
+  "_index-C44AX5GR.js": {
+    "file": "assets/index-C44AX5GR.js",
+    "name": "index"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-bWqJBEQy.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/login.css": {
+    "file": "assets/login-C_Ee-mrE.css",
+    "src": "resources/css/login.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CLX-r9Ul.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_index-C44AX5GR.js"
+    ]
+  },
+  "resources/js/login.tsx": {
+    "file": "assets/login-BsmEU9Q_.js",
+    "name": "login",
+    "src": "resources/js/login.tsx",
+    "isEntry": true,
+    "imports": [
+      "_index-C44AX5GR.js"
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+/* Monitoring Keluhan 3PL: final table and filter layout contract. */
+.wcms-shell--3pl .pl-complaint-page--monitoring {
+    --monitor-navy: #2c2955;
+    --monitor-blue: #4c5fb1;
+    --monitor-yellow: #f9f194;
+    --monitor-green: #cdd582;
+    --monitor-border: #e3e7f0;
+    --monitor-muted: #6f7890;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .pl-complaint-board {
+    overflow: hidden;
+    border-color: var(--monitor-border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(44, 41, 85, .06);
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filters {
+    display: grid;
+    gap: 16px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf0f5;
+    background: #fafbfe;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) minmax(180px, 1fr);
+    gap: 14px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-date-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: 14px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 0 0 auto;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #59657c;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring :is(.form-control, .form-select) {
+    width: 100%;
+    min-height: 46px;
+    border-color: #dce3ee;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 12px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-list-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 22px 18px;
+    margin: 0;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-list-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-list-title h2 {
+    margin: 0;
+    color: var(--monitor-navy);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -.02em;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-list-heading p {
+    margin: 6px 0 0;
+    color: var(--monitor-muted);
+    font-size: 12px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-count {
+    display: inline-flex;
+    min-height: 25px;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid #d9e1f2;
+    border-radius: 999px;
+    background: #f0f4ff;
+    color: var(--monitor-blue);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    border-top: 1px solid #edf0f5;
+    border-radius: 0;
+    scrollbar-width: thin;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table {
+    width: 100%;
+    min-width: 1640px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-index { width: 56px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-ticket { width: 150px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-waybill { width: 150px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-third-party-waybill { width: 150px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-category { width: 150px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-handling { width: 190px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-update { width: 250px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-priority { width: 95px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-sla { width: 170px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-status { width: 130px; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table col.pl-monitor-col-actions { width: 190px; }
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table :is(th, td) {
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table thead th {
+    height: 50px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #dfe6f0;
+    background: #f7f9fd;
+    color: #63718a;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: normal;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table tbody td {
+    min-height: 76px;
+    padding: 14px;
+    border-bottom: 1px solid #edf1f6;
+    color: #40536e;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table tbody tr:last-child td { border-bottom: 0; }
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-table tbody tr:hover { background: #fbfdff; }
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-ticket {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--monitor-blue);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .pl-monitor-update-cell {
+    display: table-cell;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .pl-monitor-update-date,
+.wcms-shell--3pl .pl-complaint-page--monitoring .pl-monitor-update-description {
+    display: block;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .pl-monitor-update-date {
+    color: #40536e;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .pl-monitor-update-description {
+    margin-top: 5px;
+    color: var(--monitor-muted);
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .pl-monitor-update-cell .wcms-complaint-badge {
+    margin-top: 8px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-action-cell {
+    min-width: 190px;
+    white-space: nowrap;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-row-actions .btn {
+    min-height: 36px;
+    padding: 8px 11px;
+    white-space: nowrap;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-detail-icon {
+    width: 38px;
+    min-width: 38px;
+    padding: 0;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 22px;
+    color: var(--monitor-muted);
+    font-size: 11px;
+}
+
+.wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-footer .pagination { margin: 0; }
+
+@media (max-width: 1199.98px) {
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-fields {
+        grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filters { padding: 16px 14px; }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-fields,
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-date-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-bottom {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-actions .btn { width: 100%; }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-list-heading { padding: 18px 15px; }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-list-heading > .btn { align-self: flex-start; }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-footer { padding: 14px 15px; }
+}
+
+@media (max-width: 420px) {
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-filter-actions { grid-template-columns: minmax(0, 1fr); }
+    .wcms-shell--3pl .pl-complaint-page--monitoring .wcms-complaint-list-heading { flex-direction: column; }
+}

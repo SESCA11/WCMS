@@ -1,0 +1,708 @@
+/* WCMS UI audit layer: shared geometry and responsive safeguards. */
+
+.wcms-app,
+.wcms-app * {
+    box-sizing: border-box;
+}
+
+.wcms-app {
+    overflow-x: hidden;
+}
+
+.wcms-app .wcms-shell,
+.wcms-app .wcms-main,
+.wcms-app .wcms-content,
+.wcms-app .wcms-top,
+.wcms-app .wcms-top-context,
+.wcms-app .wcms-top-actions {
+    min-width: 0;
+}
+
+.wcms-app .wcms-main {
+    overflow: visible;
+}
+
+.wcms-app .wcms-content {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.wcms-app .wcms-top {
+    gap: 16px;
+    min-height: var(--wcms-topbar-height, 72px);
+}
+
+.wcms-app .wcms-top-context {
+    flex: 1 1 auto;
+}
+
+.wcms-app .wcms-top-label,
+.wcms-app .wcms-header-page-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.wcms-app .wcms-top-actions {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+}
+
+.wcms-app .wcms-header-user {
+    min-width: 0;
+    max-width: min(300px, 34vw);
+}
+
+.wcms-app .wcms-header-user-copy {
+    min-width: 0;
+}
+
+.wcms-app .wcms-header-user-copy strong,
+.wcms-app .wcms-header-user-copy small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wcms-app .wcms-sidebar-toggle,
+.wcms-app .wcms-notification-link,
+.wcms-app .wcms-header-avatar,
+.wcms-app .wcms-header-logout button {
+    flex: 0 0 auto;
+}
+
+.wcms-app .wcms-nav a,
+.wcms-app .wcms-nav-group,
+.wcms-app .wcms-profile-card {
+    min-width: 0;
+}
+
+.wcms-app .wcms-nav-group-title,
+.wcms-app .wcms-nav-group-note {
+    overflow-wrap: anywhere;
+}
+
+.wcms-app .wcms-page-heading,
+.wcms-app .complaint-create-heading,
+.wcms-app .pl-complaint-heading,
+.wcms-app .pl-handling-heading,
+.wcms-app .pl-review-page-heading,
+.wcms-app .wcms-report-heading,
+.wcms-app .wcms-profile-page-heading,
+.wcms-app .user-admin-hero,
+.wcms-app .vendor-admin-hero,
+.wcms-app .vm-monitoring-heading {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.wcms-app :is(.d-flex, .row, [class*="grid"], .wcms-page-heading, .pl-complaint-heading, .pl-handling-heading) > * {
+    min-width: 0;
+}
+
+.wcms-app .wcms-content > :is(.container, .container-fluid),
+.wcms-app .wcms-content > section,
+.wcms-app .wcms-content > main {
+    max-width: 100%;
+}
+
+.wcms-app .table-responsive,
+.wcms-app .wcms-table-wrap,
+.wcms-app .wcms-complaint-table-wrap,
+.wcms-app .pl-handling-table-wrap,
+.wcms-app .pl-monitor-table-wrap,
+.wcms-app .complaint-table-wrap,
+.wcms-app .monitoring-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+}
+
+.wcms-app table {
+    max-width: none;
+}
+
+.wcms-app th,
+.wcms-app td {
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+.wcms-app :is(.btn, button, .dropdown-toggle, .page-link) {
+    max-width: 100%;
+}
+
+.wcms-app :is(.btn, .btn-group > .btn, button.btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 38px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.wcms-app :is(.btn, button.btn) > :is(i, svg, .lucide-icon) {
+    flex: 0 0 auto;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+}
+
+.wcms-app :is(.form-control, .form-select, input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.wcms-app textarea {
+    resize: vertical;
+}
+
+.wcms-app :is(.form-control, .form-select):focus {
+    border-color: #75a9e8;
+    box-shadow: 0 0 0 .2rem rgba(22, 117, 232, .14);
+}
+
+.wcms-app :is(.input-group, .wcms-complaint-filter, .pl-complaint-filter, .pl-handling-filters, .pl-monitor-filters, .monitoring-filters, .report-filters) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.wcms-app :is(.input-group, .wcms-complaint-filter, .pl-complaint-filter, .pl-handling-filters, .pl-monitor-filters, .monitoring-filters, .report-filters) :is(.btn, .form-control, .form-select) {
+    min-width: 0;
+}
+
+.wcms-app :is(.modal-dialog, .offcanvas, .dropdown-menu) {
+    max-width: calc(100vw - 24px);
+}
+
+.wcms-app .modal-dialog {
+    width: auto;
+}
+
+.wcms-app .modal-content,
+.wcms-app .card,
+.wcms-app .panel,
+.wcms-app [class*="-card"] {
+    min-width: 0;
+}
+
+.wcms-app :is(.badge, .wcms-nav-badge, .wcms-complaint-badge) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.25;
+}
+
+.wcms-app :is(.pagination, .breadcrumb, .nav-tabs, .complaint-detail-tabs) {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+.wcms-app .pagination .page-link {
+    min-width: 34px;
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 1199.98px) {
+    .wcms-app {
+        --wcms-page-padding: 22px;
+    }
+
+    .wcms-app .wcms-header-user {
+        max-width: 240px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .wcms-app {
+        --wcms-page-padding: 14px;
+    }
+
+    .wcms-app .wcms-top {
+        gap: 8px;
+        padding-inline: 14px;
+    }
+
+    .wcms-app .wcms-top-actions {
+        gap: 6px;
+    }
+
+    .wcms-app .wcms-header-user {
+        max-width: 42px;
+        padding: 3px;
+        border: 0;
+        background: transparent;
+    }
+
+    .wcms-app .wcms-header-user-copy,
+    .wcms-app .wcms-header-user > i {
+        display: none;
+    }
+
+    .wcms-app .wcms-content {
+        padding-inline: var(--wcms-page-padding, 14px);
+    }
+
+    .wcms-app :is(.pl-complaint-heading, .pl-handling-heading, .user-admin-hero, .vendor-admin-hero, .wcms-report-heading, .wcms-profile-page-heading) {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wcms-app :is(.pl-complaint-heading, .pl-handling-heading) > :last-child {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .wcms-app :is(.wcms-content > .d-flex.justify-content-between, .complaint-detail-header, .review-ticket-summary--bar) {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .wcms-app :is(.wcms-content > .d-flex.justify-content-between, .complaint-detail-header, .review-ticket-summary--bar) > * {
+        width: 100%;
+    }
+
+    .wcms-app :is(.filter-actions, .pl-filter-actions, .pl-handling-filters, .pl-monitor-filters) {
+        width: 100%;
+    }
+
+    .wcms-app :is(.filter-actions, .pl-filter-actions) :is(.btn, a) {
+        flex: 1 1 auto;
+    }
+
+    .wcms-app :is(.modal-dialog, .modal-lg, .modal-xl) {
+        margin: .5rem auto;
+    }
+
+    .wcms-app .modal-body,
+    .wcms-app .modal-header,
+    .wcms-app .modal-footer {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .wcms-app .wcms-top {
+        min-height: 64px;
+    }
+
+    .wcms-app .wcms-header-page-title {
+        font-size: .82rem;
+    }
+
+    .wcms-app :is(.btn, button.btn) {
+        min-height: 40px;
+        padding-inline: .75rem;
+    }
+
+    .wcms-app :is(.pl-filter-actions, .filter-actions, .complaint-form-actions, .pl-review-form-actions) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .wcms-app :is(.pl-filter-actions, .filter-actions, .complaint-form-actions, .pl-review-form-actions) > * {
+        width: 100%;
+    }
+}
+
+/* Dashboard shell: the sidebar is a viewport column; only the page content scrolls. */
+@media (min-width: 768px) {
+    .wcms-app .wcms-shell {
+        display: flex;
+        width: 100%;
+        height: 100dvh;
+        min-height: 100dvh;
+        overflow: hidden;
+        align-items: stretch;
+    }
+
+    .wcms-app .wcms-side {
+        position: relative;
+        top: auto;
+        z-index: var(--z-sidebar, 1050);
+        height: 100dvh;
+        min-height: 0;
+        flex: 0 0 var(--wcms-sidebar-width, 260px);
+        overflow: hidden;
+        align-self: stretch;
+    }
+
+    .wcms-app .wcms-nav {
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+    }
+
+    .wcms-app .wcms-main {
+        display: flex;
+        width: auto;
+        height: 100dvh;
+        min-height: 0;
+        flex: 1 1 auto;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .wcms-app .wcms-top {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-topbar, 1040);
+        flex: 0 0 var(--wcms-topbar-height, 72px);
+        height: var(--wcms-topbar-height, 72px);
+    }
+
+    .wcms-app .wcms-content {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+    }
+
+    .wcms-app .wcms-app-footer {
+        flex: 0 0 auto;
+    }
+
+    .wcms-app.wcms-sidebar-collapsed .wcms-side,
+    .wcms-app .wcms-shell.wcms-sidebar-collapsed .wcms-side {
+        flex-basis: var(--wcms-sidebar-collapsed, 80px);
+        width: var(--wcms-sidebar-collapsed, 80px);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .wcms-app .wcms-shell {
+        display: flex;
+        min-height: 100dvh;
+        overflow: hidden;
+    }
+
+    .wcms-app .wcms-side {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: var(--z-sidebar, 1050);
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+    }
+
+    .wcms-app .wcms-main {
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .wcms-app .wcms-top {
+        position: relative;
+        z-index: var(--z-topbar, 1040);
+        flex: 0 0 auto;
+    }
+
+    .wcms-app .wcms-content {
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+/* 3PL complaint tables: readable columns, calm hierarchy, and safe actions. */
+.wcms-app .wcms-shell--3pl .wcms-complaint-table-wrap{border:1px solid #e1e9f3;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(20,45,82,.05);}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table{width:100%;min-width:1080px;margin:0;border-collapse:separate;border-spacing:0;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table thead th{padding:13px 14px;border-bottom:1px solid #dfe8f3;background:#f7faff;color:#667b96;font-size:.65rem;font-weight:800;letter-spacing:.04em;white-space:nowrap;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table tbody td{padding:14px;border-bottom:1px solid #edf2f7;color:#3c5877;font-size:.74rem;line-height:1.45;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table tbody tr:last-child td{border-bottom:0;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table tbody tr:hover{background:#fbfdff;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-index{width:48px;color:#8a9ab0;font-weight:700;text-align:center;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-ticket{display:inline-block;max-width:150px;overflow:hidden;color:#1e5b9b;font-weight:800;text-overflow:ellipsis;white-space:nowrap;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-secondary{display:block;margin-top:4px;color:#8a99ac;font-size:.65rem;overflow-wrap:anywhere;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-badge{display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:170px;padding:5px 9px;border:1px solid #dfe8f3;border-radius:999px;background:#f7faff;color:#526b88;font-size:.63rem;font-weight:800;line-height:1.25;text-align:center;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-badge--working{border-color:#c8e5d8;background:#f0fbf5;color:#20734e;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-badge--warning{border-color:#f1dfae;background:#fff9e9;color:#9a7312;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-badge--danger,.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-badge--revision{border-color:#f0cfd2;background:#fff5f5;color:#b14d55;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-badge--closed{border-color:#d8e0eb;background:#f3f6fa;color:#61738c;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-action-cell{min-width:170px;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-row-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:7px;min-width:0;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-row-actions .btn{min-height:34px;padding:7px 10px;border-radius:8px;font-size:.68rem;white-space:nowrap;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-table .wcms-complaint-detail-icon{display:inline-flex;width:34px;min-width:34px;padding:0;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 3px 0;color:#7b8da4;font-size:.7rem;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-footer .pagination{margin:0;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-list-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:24px 0 14px;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-list-heading>div{min-width:0;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-list-heading h2{margin:0;color:#1a3559;font-size:1rem;font-weight:800;}
+.wcms-app .wcms-shell--3pl .wcms-complaint-list-heading p{margin:4px 0 0;color:#7b8da4;font-size:.72rem;}
+@media(max-width:767.98px){
+    .wcms-app .wcms-shell--3pl .wcms-complaint-list-heading{align-items:stretch;flex-direction:column;}
+    .wcms-app .wcms-shell--3pl .wcms-complaint-list-heading>.btn{align-self:flex-start;}
+    .wcms-app .wcms-shell--3pl .wcms-complaint-table{min-width:980px;}
+    .wcms-app .wcms-shell--3pl .wcms-complaint-table-wrap{border-radius:12px;}
+}
+
+/* Final monitoring table normalization: one shared layout contract for VM, CS and 3PL. */
+.wcms-app :is(.monitoring-table-wrap,.vm-monitoring-table-wrap,.wcms-complaint-table-wrap){
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:visible;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+}
+.wcms-app .vm-monitoring-page{overflow:visible;}
+.wcms-app :is(.monitoring-table,.vm-monitoring-table,.wcms-vendor-workspace .wcms-complaint-table){
+    border-collapse:separate;
+    border-spacing:0;
+}
+.wcms-app :is(.monitoring-table,.vm-monitoring-table) th,
+.wcms-app :is(.monitoring-table,.vm-monitoring-table) td,
+.wcms-app .wcms-vendor-workspace .wcms-complaint-table th,
+.wcms-app .wcms-vendor-workspace .wcms-complaint-table td{
+    vertical-align:middle;
+}
+.wcms-app :is(.monitoring-table,.vm-monitoring-table) th{white-space:nowrap;}
+.wcms-app :is(.monitoring-table,.vm-monitoring-table) td{line-height:1.35;}
+.wcms-app :is(.monitoring-table,.vm-monitoring-table) :is(.badge,.vm-monitoring-pic,.vm-monitoring-status){
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    max-width:100%;
+    white-space:nowrap;
+    line-height:1.2;
+    vertical-align:middle;
+}
+.wcms-app .vm-monitoring-ticket-cell{
+    display:flex;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:5px 7px;
+    min-width:0;
+}
+.wcms-app .vm-monitoring-ticket-indicators{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:4px;
+    min-width:0;
+}
+.wcms-app .vm-monitoring-ticket-indicators .badge{margin:0!important;}
+.wcms-app :is(.vm-monitoring-ticket,.monitoring-ticket-link,.wcms-complaint-ticket){
+    white-space:nowrap;
+    overflow-wrap:normal;
+    word-break:normal;
+}
+.wcms-app .vm-monitoring-category{
+    max-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    line-height:1.35;
+}
+.wcms-app .vm-monitoring-pic--unset{color:#687789;background:#eef1f5;border-color:#d9e0e8;}
+.wcms-app .vm-monitoring-pic--assigned{color:#245b91;background:#e9f3ff;border-color:#c9e0f7;}
+.wcms-app .vm-monitoring-input small{display:block;margin-top:3px;color:#8493a7;font-size:.68rem;line-height:1.25;}
+.wcms-app .vm-monitoring-deadline{white-space:nowrap;}
+.wcms-app .vm-monitoring-latest-update{line-height:1.3;}
+.wcms-app :is(.monitoring-actions-cell,.vm-monitoring-row-action,.complaint-row-actions){white-space:nowrap;}
+.wcms-app .complaint-row-actions{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:wrap;}
+
+@media(min-width:768px){
+    .wcms-app .monitoring-table{min-width:1260px;table-layout:fixed;}
+    .wcms-app .monitoring-table th,.wcms-app .monitoring-table td{padding:10px 11px;}
+    .wcms-app .monitoring-table th:nth-child(1),.wcms-app .monitoring-table td:nth-child(1){width:12%;}
+    .wcms-app .monitoring-table th:nth-child(2),.wcms-app .monitoring-table td:nth-child(2){width:9%;}
+    .wcms-app .monitoring-table th:nth-child(3),.wcms-app .monitoring-table td:nth-child(3){width:9%;}
+    .wcms-app .monitoring-table th:nth-child(4),.wcms-app .monitoring-table td:nth-child(4){width:8%;}
+    .wcms-app .monitoring-table th:nth-child(5),.wcms-app .monitoring-table td:nth-child(5){width:9%;}
+    .wcms-app .monitoring-table th:nth-child(6),.wcms-app .monitoring-table td:nth-child(6){width:9%;}
+    .wcms-app .monitoring-table th:nth-child(7),.wcms-app .monitoring-table td:nth-child(7){width:8%;}
+    .wcms-app .monitoring-table th:nth-child(8),.wcms-app .monitoring-table td:nth-child(8){width:9%;}
+    .wcms-app .monitoring-table th:nth-child(9),.wcms-app .monitoring-table td:nth-child(9){width:8%;}
+    .wcms-app .monitoring-table th:nth-child(10),.wcms-app .monitoring-table td:nth-child(10){width:9%;}
+    .wcms-app .monitoring-table th:nth-child(11),.wcms-app .monitoring-table td:nth-child(11){width:10%;}
+    .wcms-app .vm-monitoring-table{min-width:1840px;table-layout:fixed;}
+    .wcms-app .vm-monitoring-table th,.wcms-app .vm-monitoring-table td{padding:9px 10px;}
+    .wcms-app .wcms-vendor-workspace .wcms-complaint-table{min-width:1280px;table-layout:fixed;}
+    .wcms-app .pl-complaint-page--monitoring .wcms-complaint-table{min-width:1380px;}
+}
+
+@media(max-width:767.98px){
+    .wcms-app :is(.monitoring-table-wrap,.vm-monitoring-table-wrap,.wcms-complaint-table-wrap){overflow-x:auto;}
+    .wcms-app .vm-monitoring-table{min-width:1840px;}
+}
+
+/* Final enterprise polish shared by VM, CS, 3PL, and administrator pages. */
+.wcms-app .wcms-side{width:var(--wcms-sidebar-width,272px);flex-basis:var(--wcms-sidebar-width,272px);padding:20px 14px 16px;}
+.wcms-app .wcms-brand{min-height:64px;margin:0 6px 20px;padding:10px 12px;border-radius:14px;}
+.wcms-app .wcms-brand img{max-width:184px;height:38px;}
+.wcms-app .wcms-side>small{margin:0 0 10px;padding-inline:12px;font-size:.64rem;letter-spacing:.12em;}
+.wcms-app .wcms-nav{gap:4px;padding-bottom:18px;}
+.wcms-app .wcms-nav a{min-height:44px;padding:10px 12px;gap:11px;border-radius:10px;font-size:.78rem;line-height:1.35;}
+.wcms-app .wcms-nav a>.lucide-icon,.wcms-app .wcms-nav a>i{width:19px;height:19px;flex-basis:19px;font-size:18px;}
+.wcms-app .wcms-nav-badge{min-width:21px;height:21px;padding-inline:5px;font-size:.66rem;}
+.wcms-app .wcms-nav-group{margin:6px 0;padding:8px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.045);}
+.wcms-app .wcms-nav-group-title{display:flex;align-items:center;gap:8px;padding:4px 5px 7px;color:#dce6f7;font-size:.68rem;font-weight:700;}
+.wcms-app .wcms-nav-group-note{display:block;padding:7px 5px 2px;color:#9fb3d1;font-size:.61rem;line-height:1.45;}
+.wcms-app .wcms-top{height:var(--wcms-topbar-height,80px);min-height:var(--wcms-topbar-height,80px);padding-inline:28px;border-bottom:1px solid #e4eaf2;background:rgba(255,255,255,.97);}
+.wcms-app .wcms-top-context,.wcms-app .wcms-top-actions{align-items:center;}
+.wcms-app .wcms-top-label{font-size:.64rem;letter-spacing:.1em;}
+.wcms-app .wcms-header-page-title{font-size:1rem;line-height:1.3;}
+.wcms-app .wcms-header-user{max-width:280px;padding:6px 8px;border-radius:11px;}
+.wcms-app .wcms-content{padding:28px 32px 34px;}
+.wcms-app .wcms-page-heading{gap:20px;margin-bottom:24px;}
+.wcms-app .wcms-page-heading h1,.wcms-app .page-title{font-size:1.55rem;line-height:1.3;}
+.wcms-app .wcms-page-heading p{max-width:72ch;margin-top:7px;line-height:1.6;}
+.wcms-app :is(.user-admin-hero,.vendor-admin-hero,.complaint-create-heading,.pl-complaint-heading,.pl-review-page-heading,.wcms-report-heading,.wcms-profile-page-heading){padding:28px 30px;border-radius:16px;}
+.wcms-app :is(.user-admin-hero,.vendor-admin-hero,.complaint-create-heading,.pl-complaint-heading,.pl-review-page-heading,.wcms-report-heading,.wcms-profile-page-heading) h1{font-size:1.45rem;}
+.wcms-app .wcms-stat-grid{gap:18px;margin-bottom:24px;}
+.wcms-app .wcms-stat-card{min-height:164px;padding:18px;border-radius:14px;}
+.wcms-app .wcms-stat-icon{width:38px;height:38px;font-size:18px;}
+.wcms-app .wcms-stat-value{font-size:28px;}
+.wcms-app :is(.panel,.card,.user-admin-card,.vendor-admin-card,.wcms-report-card,.wcms-profile-form-card){border-radius:14px;}
+.wcms-app :is(.table th,.table td){padding:13px 15px;}
+.wcms-app :is(.table thead th,.wcms-complaint-table thead th){font-size:.7rem;line-height:1.35;}
+.wcms-app :is(.filter-actions,.pl-filter-actions,.wcms-complaint-filter-actions){display:flex;align-items:center;flex-wrap:wrap;gap:9px;}
+.wcms-app :is(.filter-actions,.pl-filter-actions,.wcms-complaint-filter-actions) .btn{min-width:92px;}
+.wcms-app :is(.badge,.wcms-nav-badge,.wcms-complaint-badge){font-weight:700;}
+.wcms-app :is(.dropdown-menu,.wcms-profile-dropdown){max-width:min(320px,calc(100vw - 24px));overflow-wrap:anywhere;}
+
+@media(max-width:1199.98px){
+    .wcms-app .wcms-content{padding-inline:24px;}
+    .wcms-app .wcms-top{padding-inline:22px;}
+}
+@media(max-width:767.98px){
+    .wcms-app .wcms-content{padding:22px 16px 30px;}
+    .wcms-app .wcms-top{height:64px;min-height:64px;padding-inline:16px;}
+    .wcms-app :is(.user-admin-hero,.vendor-admin-hero,.complaint-create-heading,.pl-complaint-heading,.pl-review-page-heading,.wcms-report-heading,.wcms-profile-page-heading){padding:20px;}
+    .wcms-app .wcms-stat-card{min-height:148px;padding:16px;}
+}
+@media(max-width:479.98px){
+    .wcms-app .wcms-content{padding-inline:14px;}
+    .wcms-app .wcms-page-heading h1,.wcms-app .page-title{font-size:1.25rem;}
+}
+
+/* VM intake queues: two readable, independent source tables. */
+.wcms-app .vm-threepl-ticket-filters{display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(4,minmax(130px,1fr)) auto;align-items:end;gap:10px;padding:14px;border:1px solid #e4ebf4;border-radius:12px;background:#f8faff;}
+.wcms-app .vm-threepl-ticket-filters label{display:grid;gap:5px;min-width:0;margin:0;color:#53647c;font-size:.68rem;font-weight:700;}
+.wcms-app .vm-threepl-ticket-filters :is(input,select){min-width:0;width:100%;height:38px;padding:7px 9px;border:1px solid #d9e3ef;border-radius:8px;background:#fff;color:#263a59;font-size:.72rem;}
+.wcms-app .vm-threepl-ticket-filter-actions{display:flex;align-items:center;gap:7px;}
+.wcms-app .vm-threepl-ticket-filter-actions .btn{min-height:38px;white-space:nowrap;}
+.wcms-app .vm-ticket-list-table--standard,.wcms-app .vm-ticket-list-table--threepl{min-width:1120px;}
+.wcms-app .vm-ticket-list-table--threepl{min-width:1380px;}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-index,.wcms-app .vm-ticket-list-table--threepl .vm-ticket-list-index{width:52px;text-align:center;color:#8292a8;}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-description,.wcms-app .vm-ticket-list-table--threepl .vm-ticket-list-description{min-width:220px;max-width:320px;line-height:1.5;overflow-wrap:anywhere;color:#53647c;}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-source-badge,.wcms-app .vm-ticket-list-table--threepl .vm-ticket-source-badge{display:table;margin-top:6px;}
+.wcms-app .vm-ticket-list-table--standard{
+    width:100%;
+    min-width:900px;
+    table-layout:fixed;
+}
+.wcms-app .vm-ticket-list-table--standard th,
+.wcms-app .vm-ticket-list-table--standard td{
+    padding:11px 12px;
+    vertical-align:middle;
+    white-space:normal;
+    overflow-wrap:anywhere;
+}
+.wcms-app .vm-ticket-list-table--standard th:nth-child(1),
+.wcms-app .vm-ticket-list-table--standard td:nth-child(1){width:20%;}
+.wcms-app .vm-ticket-list-table--standard th:nth-child(2),
+.wcms-app .vm-ticket-list-table--standard td:nth-child(2){width:17%;}
+.wcms-app .vm-ticket-list-table--standard th:nth-child(3),
+.wcms-app .vm-ticket-list-table--standard td:nth-child(3){width:14%;}
+.wcms-app .vm-ticket-list-table--standard th:nth-child(4),
+.wcms-app .vm-ticket-list-table--standard td:nth-child(4){width:15%;}
+.wcms-app .vm-ticket-list-table--standard th:nth-child(5),
+.wcms-app .vm-ticket-list-table--standard td:nth-child(5){width:14%;}
+.wcms-app .vm-ticket-list-table--standard th:nth-child(6),
+.wcms-app .vm-ticket-list-table--standard td:nth-child(6){width:20%;}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-waybill--3pl,
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-ticket,
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-ticket-ref{
+    display:block;
+}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-waybill--3pl{
+    min-width:0;
+    overflow:visible;
+    white-space:nowrap;
+    overflow-wrap:normal;
+    word-break:normal;
+}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-ticket{
+    width:max-content;
+    max-width:none;
+    overflow:visible;
+    overflow-wrap:normal;
+    word-break:normal;
+    white-space:nowrap;
+    color:#1f5797;
+    font-weight:750;
+    line-height:1.35;
+}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-ticket-ref{
+    margin-top:3px;
+    color:#8493a7;
+    font-size:.66rem;
+    line-height:1.3;
+}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-list-action-cell{
+    overflow:visible;
+    text-overflow:clip;
+    white-space:nowrap;
+}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-card-actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:6px;
+    min-width:0;
+    flex-wrap:nowrap;
+    white-space:nowrap;
+}
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-card-actions .complaint-action-icon,
+.wcms-app .vm-ticket-list-table--standard .vm-ticket-card-actions .vm-ticket-action-button{
+    flex:0 0 auto;
+    white-space:nowrap;
+}
+@media(max-width:767.98px){
+    .wcms-app .vm-ticket-list-table--standard{min-width:900px;}
+    .wcms-app .vm-ticket-list-table--standard th,
+    .wcms-app .vm-ticket-list-table--standard td{padding:10px 9px;}
+}
+@media(max-width:1199.98px){.wcms-app .vm-threepl-ticket-filters{grid-template-columns:repeat(3,minmax(0,1fr));}.wcms-app .vm-threepl-ticket-filter-actions{grid-column:1/-1;justify-content:flex-end;}}
+@media(max-width:767.98px){.wcms-app .vm-threepl-ticket-filters{grid-template-columns:repeat(2,minmax(0,1fr));}.wcms-app .vm-threepl-ticket-filters label:first-of-type{grid-column:1/-1;}.wcms-app .vm-threepl-ticket-filter-actions{grid-column:1/-1;justify-content:stretch;}.wcms-app .vm-threepl-ticket-filter-actions .btn{flex:1;}}
+@media(max-width:420px){.wcms-app .vm-threepl-ticket-filters{grid-template-columns:minmax(0,1fr);}.wcms-app .vm-threepl-ticket-filters label:first-of-type{grid-column:auto;}}
+
+/* Compact, consistent Bootstrap forms and dialogs. This file is loaded last. */
+.wcms-app .modal-dialog{width:calc(100% - 2rem);max-width:740px;margin-inline:auto;}
+.wcms-app .modal-dialog.modal-sm{max-width:420px;}
+.wcms-app .modal-dialog.modal-md{max-width:560px;}
+.wcms-app .modal-dialog.modal-lg{max-width:740px;}
+.wcms-app .modal-dialog.modal-xl{max-width:960px;}
+.wcms-app .modal-content{overflow:hidden;border:1px solid var(--wcms-border,#dfe6ef);border-radius:16px;}
+.wcms-app .modal-header,.wcms-app .modal-footer{gap:.75rem;padding:1rem 1.25rem;}
+.wcms-app .modal-body{padding:1.25rem;}
+.wcms-app .modal-body>.row,.wcms-app .modal-body form>.row{--bs-gutter-x:1rem;--bs-gutter-y:1rem;}
+.wcms-app .modal-body .form-label{margin-bottom:.35rem;font-size:.78rem;line-height:1.35;}
+.wcms-app .modal-body .form-text{font-size:.72rem;line-height:1.45;}
+.wcms-app .modal-body :is(.form-control,.form-select){min-height:40px;}
+.wcms-app .modal-body textarea.form-control{min-height:96px;}
+.wcms-app .modal-footer{justify-content:flex-end;flex-wrap:wrap;}
+.wcms-app .modal-footer .btn{min-width:92px;}
+@media(max-width:767.98px){
+    .wcms-app .modal-dialog,.wcms-app .modal-dialog.modal-sm,.wcms-app .modal-dialog.modal-md,.wcms-app .modal-dialog.modal-lg,.wcms-app .modal-dialog.modal-xl{width:calc(100% - 1rem);max-width:none;margin:.5rem auto;}
+    .wcms-app .modal-header,.wcms-app .modal-body,.wcms-app .modal-footer{padding:.9rem 1rem;}
+    .wcms-app .modal-footer .btn{flex:1 1 auto;min-width:0;}
+}

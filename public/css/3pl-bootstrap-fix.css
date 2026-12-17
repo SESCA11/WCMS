@@ -1,0 +1,246 @@
+/* 3PL-only Bootstrap normalization. Loaded after the shared audit layer so
+ * Bootstrap defaults cannot distort the vendor workspace components. */
+.wcms-shell--3pl {
+    --pl-fix-primary: #2858c7;
+    --pl-fix-primary-dark: #1e469f;
+    --pl-fix-ink: #1d3152;
+    --pl-fix-muted: #71819a;
+    --pl-fix-border: #e3eaf4;
+    --pl-fix-surface: #fff;
+}
+
+.wcms-shell--3pl .wcms-content,
+.wcms-shell--3pl .pl-dashboard,
+.wcms-shell--3pl .pl-complaint-page,
+.wcms-shell--3pl .wcms-vendor-workspace,
+.wcms-shell--3pl .pl-review-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+.wcms-shell--3pl .panel,
+.wcms-shell--3pl .card,
+.wcms-shell--3pl .pl-dashboard-panel,
+.wcms-shell--3pl .pl-complaint-board,
+.wcms-shell--3pl .pl-handling-panel,
+.wcms-shell--3pl .pl-review-card,
+.wcms-shell--3pl .wcms-vendor-workspace > section {
+    min-width: 0;
+    border: 1px solid var(--pl-fix-border);
+    border-radius: 16px;
+    background: var(--pl-fix-surface);
+    box-shadow: 0 8px 26px rgba(20, 45, 82, .055);
+}
+
+.wcms-shell--3pl .btn {
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+.wcms-shell--3pl .btn-sm {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.wcms-shell--3pl .btn-primary,
+.wcms-shell--3pl .btn-wahana {
+    border-color: var(--pl-fix-primary);
+    background: var(--pl-fix-primary);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(40, 88, 199, .16);
+}
+
+.wcms-shell--3pl .btn-primary:hover,
+.wcms-shell--3pl .btn-wahana:hover {
+    border-color: var(--pl-fix-primary-dark);
+    background: var(--pl-fix-primary-dark);
+    color: #fff;
+}
+
+.wcms-shell--3pl :is(.form-control, .form-select, .input-group-text) {
+    min-height: 42px;
+    border-color: #dce5f1;
+    border-radius: 9px;
+    color: var(--pl-fix-ink);
+    font-size: 12px;
+}
+
+.wcms-shell--3pl textarea.form-control { min-height: 112px; }
+
+.wcms-shell--3pl :is(.form-control, .form-select):focus {
+    border-color: #7fa8ed;
+    box-shadow: 0 0 0 .2rem rgba(40, 88, 199, .13);
+}
+
+.wcms-shell--3pl :is(.pl-complaint-filter, .pl-handling-filters,
+    .pl-monitor-filters, .wcms-complaint-filters, .filter-actions,
+    .pl-filter-actions) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.wcms-shell--3pl :is(.pl-filter-actions, .filter-actions,
+    .wcms-complaint-filter-actions) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wcms-shell--3pl :is(.table-responsive, .wcms-complaint-table-wrap,
+    .pl-handling-table-wrap, .pl-monitor-table-wrap) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+}
+
+.wcms-shell--3pl .table,
+.wcms-shell--3pl .wcms-complaint-table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #edf1f7;
+    margin-bottom: 0;
+    color: #52647d;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.wcms-shell--3pl .wcms-complaint-table { min-width: 1080px; }
+
+.wcms-shell--3pl .table > :not(caption) > * > *,
+.wcms-shell--3pl .wcms-complaint-table > :not(caption) > * > * {
+    padding: 12px 13px;
+    border-bottom-width: 1px;
+    vertical-align: middle;
+}
+
+.wcms-shell--3pl .table thead th,
+.wcms-shell--3pl .wcms-complaint-table thead th {
+    background: #f7faff;
+    color: #65758e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.wcms-shell--3pl .table tbody tr:hover,
+.wcms-shell--3pl .wcms-complaint-table tbody tr:hover { background: #fbfdff; }
+
+.wcms-shell--3pl :is(.badge, .badge-status, .wcms-complaint-badge,
+    .priority-badge, .monitoring-status-badge) {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+.wcms-shell--3pl .wcms-complaint-row-actions,
+.wcms-shell--3pl .complaint-row-actions,
+.wcms-shell--3pl .monitoring-actions,
+.wcms-shell--3pl .vm-ticket-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: max-content;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.wcms-shell--3pl :is(.wcms-complaint-row-actions, .complaint-row-actions,
+    .monitoring-actions, .vm-ticket-card-actions) > form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.wcms-shell--3pl :is(.complaint-action-icon, .monitoring-action-button,
+    .wcms-complaint-detail-icon) {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #dfe7f1;
+    border-radius: 9px;
+    background: #fff;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.wcms-shell--3pl :is(.complaint-action-icon, .monitoring-action-button,
+    .wcms-complaint-detail-icon):hover {
+    border-color: #c8d8f2;
+    background: #f1f6ff;
+    color: var(--pl-fix-primary);
+}
+
+.wcms-shell--3pl :is(.modal-content, .dropdown-menu) {
+    overflow: hidden;
+    border: 1px solid var(--pl-fix-border);
+    border-radius: 15px;
+    box-shadow: 0 18px 50px rgba(20, 45, 82, .18);
+}
+
+.wcms-shell--3pl :is(.modal-header, .modal-footer) { border-color: #edf1f7; }
+
+.wcms-shell--3pl :is(.bi, [class^="bi-"], [class*=" bi-"])::before {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    vertical-align: -.125em;
+}
+
+.wcms-shell--3pl :is(.btn, .complaint-action-icon,
+    .monitoring-action-button, .wcms-complaint-detail-icon,
+    .wcms-notification-link, .wcms-sidebar-toggle) > :is(.bi, .lucide-icon) {
+    display: inline-flex;
+    width: 1.1em;
+    height: 1.1em;
+    flex: 0 0 1.1em;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    line-height: 1;
+}
+
+.wcms-shell--3pl .lucide-icon {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 767.98px) {
+    .wcms-shell--3pl .wcms-content { padding: 22px 14px 32px; }
+    .wcms-shell--3pl .table { min-width: 760px; }
+    .wcms-shell--3pl .wcms-complaint-table { min-width: 980px; }
+    .wcms-shell--3pl :is(.wcms-complaint-row-actions, .complaint-row-actions,
+        .monitoring-actions, .vm-ticket-card-actions) { gap: 5px; }
+    .wcms-shell--3pl :is(.complaint-action-icon, .monitoring-action-button,
+        .wcms-complaint-detail-icon) { width: 34px; height: 34px; flex-basis: 34px; }
+    .wcms-shell--3pl .modal-dialog { width: calc(100% - 1rem); margin: .5rem auto; }
+}

@@ -1,0 +1,285 @@
+@layer wcms-legacy {
+.wcms-shell--cs .customer-followups-page,
+.wcms-shell--3pl .customer-followups-page { color: #172b4d; }
+
+.customer-followups-page .followups-create,
+.customer-followups-page .followups-filter,
+.customer-followups-page .followups-card,
+.customer-followups-page .followups-empty {
+    border: 1px solid #e3eaf4 !important;
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(20, 43, 80, .055) !important;
+}
+
+/* Follow Up Customer premium table and review surface. */
+@layer wcms-followups-premium {
+    .customer-followups-page { color: #1d3557; }
+    .customer-followups-page .followups-filter,
+    .customer-followups-page .followups-table-card { border: 1px solid #dfe7f1 !important; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px rgba(23, 54, 93, .07) !important; }
+    .customer-followups-page .followups-filter { padding: 18px 20px !important; }
+    .customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+    .customer-followups-page .followups-filter-action { display: flex; align-items: center; gap: 8px; }
+    .customer-followups-page .followups-filter-action .btn { min-width: 86px; border-radius: 8px; font-weight: 700; }
+    .customer-followups-page .followups-table-card { overflow: hidden; }
+    .customer-followups-page .followups-table { min-width: 1160px; table-layout: fixed; font-size: 12px; }
+    .customer-followups-page .followups-table thead th { padding: 14px 13px; background: #18385f; border: 0; color: #fff; font-size: 10px; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; white-space: nowrap; }
+    .customer-followups-page .followups-table tbody td { padding: 15px 13px; border-color: #e9eff6; color: #344b68; vertical-align: middle; }
+    .customer-followups-page .followups-table tbody tr:hover { background: #f7faff; }
+    .customer-followups-page .followups-table td:nth-child(2), .customer-followups-page .followups-table td:nth-child(3) { color: #17365d; font-weight: 700; white-space: nowrap; }
+    .customer-followups-page .followups-table .followups-request-cell { overflow: hidden; }
+    .customer-followups-page .followups-request-cell strong { display: block; margin-bottom: 5px; color: #18385f; font-size: 12px; }
+    .customer-followups-page .followups-request-cell span { display: -webkit-box; overflow: hidden; color: #64748b; line-height: 1.45; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .customer-followups-page .followups-table .badge { padding: 6px 9px; border: 1px solid transparent; border-radius: 999px; font-size: 10px; font-weight: 700; white-space: normal; }
+    .customer-followups-page .followups-table .text-bg-warning { background: #fff5d9 !important; border-color: #f3df9b; color: #87651a !important; }
+    .customer-followups-page .followups-table .text-bg-success { background: #e6f6ed !important; border-color: #b9e6cb; color: #187044 !important; }
+    .customer-followups-page .followups-table .btn { min-width: 82px; border-radius: 8px; font-size: 11px; font-weight: 750; }
+    .customer-followups-page .followups-modal-ticket-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .customer-followups-page .followups-modal-request { overflow-wrap: anywhere; }
+    .customer-followups-page .followups-evidence-list { padding-top: 10px; border-top: 1px solid #edf1f5; }
+    .customer-followups-page .followups-evidence-list > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+    .customer-followups-page .followups-evidence-list a { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border: 1px solid #cbd9eb; border-radius: 7px; background: #f3f7fd; color: #24558c; font-size: 11px; text-decoration: none; }
+    .customer-followups-page .followups-evidence-list a::before { content: '↗'; font-weight: 800; }
+    .customer-followups-page .followups-result-card { padding: 14px; border: 1px solid #cfe0f4; border-radius: 10px; background: #f5f9ff; }
+    @media (max-width: 767.98px) {
+        .customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(0, 1fr); }
+        .customer-followups-page .followups-filter-action .btn { flex: 1; }
+        .customer-followups-page .followups-modal-ticket-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+}
+
+.customer-followups-page .followups-section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.customer-followups-page .followups-section-heading p { max-width: 460px; }
+.customer-followups-page .followups-kicker { display: block; margin-bottom: 6px; color: #64748b; font-size: 10px; font-weight: 750; letter-spacing: .1em; }
+.customer-followups-page .followups-section-heading h2 { color: #142b50; font-weight: 700; }
+
+.customer-followups-page .followups-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 1.6fr) minmax(190px, 1.15fr) minmax(160px, 1fr) minmax(155px, .9fr) minmax(155px, .9fr) auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.customer-followups-page .followups-filter-grid .form-label { margin-bottom: 6px; color: #53647c; font-size: 12px; font-weight: 650; }
+.customer-followups-page .followups-filter-action .btn { min-height: 40px; white-space: nowrap; }
+.customer-followups-page .followups-list { display: grid; gap: 14px; }
+.customer-followups-page .followups-card { overflow: hidden; }
+.customer-followups-page .followups-card-main { display: grid; grid-template-columns: minmax(150px, 1.05fr) minmax(175px, 1.35fr) minmax(120px, .9fr) minmax(135px, 1fr) minmax(135px, .9fr); align-items: center; gap: 18px; padding: 19px 22px; }
+.customer-followups-page .followups-ticket a { display: block; width: fit-content; color: #2858c7; font-size: 15px; font-weight: 750; text-decoration: none; }
+.customer-followups-page .followups-ticket a:hover { text-decoration: underline; }
+.customer-followups-page .followups-waybill { display: block; margin-top: 4px; color: #64748b; font-size: 11px; }
+.customer-followups-page .followups-card-meta strong { display: block; color: #263a59; font-size: 12px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.customer-followups-page .followups-card-state { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.customer-followups-page .followups-card-state .badge { max-width: 100%; padding: 6px 9px; font-size: 10px; font-weight: 650; white-space: normal; text-align: left; }
+.customer-followups-page .followups-card-details { border-top: 1px solid #edf1f6; }
+.customer-followups-page .followups-card-details > summary { display: flex; min-height: 43px; align-items: center; justify-content: space-between; padding: 0 22px; color: #2858c7; font-size: 12px; font-weight: 680; cursor: pointer; list-style: none; }
+.customer-followups-page .followups-card-details > summary::-webkit-details-marker { display: none; }
+.customer-followups-page .followups-card-details > summary i { transition: transform .18s ease; }
+.customer-followups-page .followups-card-details[open] > summary { border-bottom: 1px solid #edf1f6; background: #f8faff; }
+.customer-followups-page .followups-card-details[open] > summary i { transform: rotate(180deg); }
+.customer-followups-page .followups-detail-content { padding: 22px; background: #fbfcfe; }
+.customer-followups-page .followups-detail-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, .9fr); gap: 22px; align-items: start; }
+.customer-followups-page .followups-detail-summary,
+.customer-followups-page .followups-process { min-width: 0; padding: 18px; border: 1px solid #e7edf5; border-radius: 12px; background: #fff; }
+.customer-followups-page .followups-detail-columns h3 { margin: 0 0 14px; color: #142b50; font-size: 14px; font-weight: 700; }
+.customer-followups-page .followups-detail-summary p { margin-bottom: 13px; color: #596a82; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+.customer-followups-page .followups-detail-summary p strong { color: #354964; }
+.customer-followups-page .followups-activity-list { display: grid; gap: 12px; margin: 0; padding: 0 0 0 15px; color: #63738a; font-size: 11px; }
+.customer-followups-page .followups-activity-list li { padding-left: 4px; }
+.customer-followups-page .followups-activity-list time,
+.customer-followups-page .followups-activity-list strong,
+.customer-followups-page .followups-activity-list span { display: block; }
+.customer-followups-page .followups-activity-list strong { margin: 2px 0; color: #354964; }
+.customer-followups-page .followups-process .form-label { color: #53647c; font-size: 11px; font-weight: 650; }
+.customer-followups-page .followups-process :is(.form-control, .form-select) { margin-top: 5px; }
+.customer-followups-page .followups-waiting-note { align-self: start; margin: 0; padding: 18px; border: 1px solid #e7edf5; border-radius: 12px; background: #fff; color: #64748b; font-size: 12px; }
+.customer-followups-page .followups-empty { padding: 48px 20px; text-align: center; }
+.customer-followups-page .followups-empty > i { display: block; margin-bottom: 12px; color: #7894c5; font-size: 30px; }
+.customer-followups-page .followups-empty h2 { color: #142b50; font-size: 16px; font-weight: 700; }
+.customer-followups-page .followups-empty p { margin: 0; color: #64748b; font-size: 12px; }
+.customer-followups-page .followups-pagination { display: flex; justify-content: flex-end; margin-top: 4px; }
+
+.customer-followups-page .followups-table-card { overflow: hidden; border: 1px solid #e3eaf4 !important; border-radius: 16px; box-shadow: 0 8px 26px rgba(20, 43, 80, .055) !important; }
+.customer-followups-page .followups-table { min-width: 1120px; color: #263a59; font-size: 12px; }
+.customer-followups-page .followups-table--vm { min-width: 1580px; }
+.customer-followups-page .followups-table--cs { min-width: 980px; }
+.customer-followups-page .followups-table--3pl { min-width: 980px; }
+.customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(260px, 1fr) minmax(210px, .65fr) auto; }
+.customer-followups-page .followups-request-cell { max-width: 300px; min-width: 220px; }
+.customer-followups-page .followups-request-cell strong,
+.customer-followups-page .followups-request-cell span { display: block; }
+.customer-followups-page .followups-request-cell span { margin-top: 3px; color: #64748b; line-height: 1.45; }
+.customer-followups-page .followups-table thead th { padding: 14px 12px; border-bottom: 1px solid #dfe7f1; background: #f6f8fc; color: #53647c; font-size: 10px; font-weight: 750; letter-spacing: .045em; white-space: nowrap; }
+.customer-followups-page .followups-table tbody td { padding: 13px 12px; border-color: #edf1f6; vertical-align: middle; }
+.customer-followups-page .followups-table tbody tr:hover { background: #fbfdff; }
+.customer-followups-page .followups-table th:first-child,
+.customer-followups-page .followups-table td:first-child { width: 52px; text-align: center; color: #8090a7; }
+.customer-followups-page .followups-table th:last-child,
+.customer-followups-page .followups-table td:last-child { width: 112px; text-align: center; white-space: nowrap; }
+.customer-followups-page .followups-table td:nth-child(2) { white-space: nowrap; }
+.customer-followups-page .followups-table td:nth-child(3) { max-width: 170px; overflow-wrap: anywhere; }
+.customer-followups-page .followups-table .btn { min-height: 34px; padding: 7px 11px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+.customer-followups-page .followups-result-cell { max-width: 280px; min-width: 190px; color: #53647c; line-height: 1.5; }
+.customer-followups-page .followups-table .badge { font-size: 10px; font-weight: 650; white-space: normal; }
+.customer-followups-page .followups-ticket-menu { width: min(340px, calc(100vw - 32px)); max-height: 340px; overflow-y: auto; }
+.customer-followups-page .followups-ticket-menu .dropdown-item { padding: 9px 10px; white-space: normal; }
+.customer-followups-page .followups-history-row .followups-history-content { padding: 18px 22px; border-bottom: 1px solid #e5ebf3; background: #f8faff; }
+.customer-followups-page .followups-history-list { display: grid; gap: 14px; margin: 0; padding-left: 18px; color: #53647c; font-size: 12px; }
+.customer-followups-page .followups-history-list li { padding-left: 4px; }
+.customer-followups-page .followups-history-list time,
+.customer-followups-page .followups-history-list strong,
+.customer-followups-page .followups-history-list span { display: block; }
+.customer-followups-page .followups-history-list time,
+.customer-followups-page .followups-history-list small { font-size: 11px; }
+.customer-followups-page .followups-history-list strong { margin: 3px 0; color: #263a59; }
+.customer-followups-page .followups-history-list span { white-space: pre-line; overflow-wrap: anywhere; }
+.customer-followups-page .followups-modal-ticket { display: grid; gap: 3px; padding: 12px 14px; border: 1px solid #e3eaf4; border-radius: 10px; background: #f7f9fc; color: #52647e; font-size: 12px; }
+.customer-followups-page .followups-modal-ticket strong { color: #17365d; font-size: 14px; }
+.customer-followups-page .followups-modal-ticket small { color: #6b7c93; }
+.customer-followups-page .modal-content { border-radius: 16px; }
+.customer-followups-page .modal-header,.customer-followups-page .modal-footer { padding: 17px 20px; border-color: #edf1f6; }
+.customer-followups-page .modal-body { padding: 20px; }
+.customer-followups-page .modal-body .form-label { color: #354964; font-size: 12px; font-weight: 650; }
+.customer-followups-page .modal-body .form-control,.customer-followups-page .modal-body .form-select { font-size: 13px; }
+
+/* Compact Bootstrap 5 refresh */
+.customer-followups-page { color: #26364d; }
+.customer-followups-page .followups-page-header { margin: -4px 0 18px; padding: 0 0 14px; border-bottom: 1px solid #e7ebf1; }
+.customer-followups-page .followups-page-eyebrow { display: block; margin-bottom: 4px; color: #718096; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.customer-followups-page .followups-page-header h1 { margin: 0; color: #17365d; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 750; }
+.customer-followups-page .followups-page-header p { margin: 5px 0 0; color: #6b7788; font-size: 12px; }
+.customer-followups-page .followups-filter { padding: 14px 16px !important; border-radius: 10px; box-shadow: 0 4px 14px rgba(23,54,93,.045) !important; }
+.customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.customer-followups-page .followups-filter-grid .form-label { font-size: 11px; }
+.customer-followups-page .followups-filter .form-control { min-height: 38px; border-color: #dce3ec; font-size: 12px; }
+.customer-followups-page .followups-filter-action { display: flex; align-items: center; gap: 6px; }
+.customer-followups-page .followups-filter-action .btn { min-height: 38px; padding: 7px 14px; border-radius: 7px; font-size: 12px; }
+.customer-followups-page .followups-table-card { border-radius: 10px; box-shadow: 0 4px 14px rgba(23,54,93,.045) !important; }
+.customer-followups-page .followups-table { min-width: 1060px; table-layout: fixed; }
+.customer-followups-page .followups-table--3pl { min-width: 980px; }
+.customer-followups-page .followups-table col.col-number { width: 48px; }
+.customer-followups-page .followups-table col.col-ticket { width: 132px; }
+.customer-followups-page .followups-table col.col-waybill { width: 132px; }
+.customer-followups-page .followups-table col.col-vendor { width: 130px; }
+.customer-followups-page .followups-table col.col-category { width: 140px; }
+.customer-followups-page .followups-table col.col-request { width: 260px; }
+.customer-followups-page .followups-table col.col-date { width: 130px; }
+.customer-followups-page .followups-table col.col-status { width: 156px; }
+.customer-followups-page .followups-table col.col-action { width: 92px; }
+.customer-followups-page .followups-table thead th { padding: 11px 10px; background: #17365d; border: 0; color: #fff; font-size: 10px; letter-spacing: .035em; }
+.customer-followups-page .followups-table tbody td { padding: 11px 10px; font-size: 11px; }
+.customer-followups-page .followups-table tbody td:not(.followups-request-cell) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.customer-followups-page .followups-request-cell { min-width: 0; max-width: none; overflow: hidden; }
+.customer-followups-page .followups-request-cell strong,
+.customer-followups-page .followups-request-cell span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.customer-followups-page .followups-request-cell span { display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.35; max-height: 2.7em; }
+.customer-followups-page .followups-table .badge { display: inline-block; max-width: 100%; overflow: hidden; padding: 5px 8px; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; font-size: 9px; }
+.customer-followups-page .followups-table .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 72px; white-space: nowrap; }
+.customer-followups-page .followups-table th:last-child,
+.customer-followups-page .followups-table td:last-child { width: auto; }
+.customer-followups-page .modal-dialog { max-width: 560px; }
+.customer-followups-page .modal-content { border: 1px solid #e1e7ef !important; border-radius: 12px; }
+.customer-followups-page .modal-header { padding: 14px 18px; background: #17365d; border: 0; }
+.customer-followups-page .modal-header .followups-kicker { color: #cbd9eb; font-size: 9px; }
+.customer-followups-page .modal-header .modal-title { color: #fff; font-size: 16px; }
+.customer-followups-page .modal-header .btn-close { filter: invert(1) grayscale(1) brightness(3); opacity: .8; }
+.customer-followups-page .modal-body { display: grid; gap: 14px; padding: 16px 18px; background: #f7f9fc; }
+.customer-followups-page .followups-modal-ticket { display: grid; gap: 8px; margin: 0 !important; padding: 12px 14px; border: 1px solid #dce4ee; border-radius: 9px; background: #fff; }
+.customer-followups-page .followups-modal-ticket-heading { display: grid; gap: 2px; }
+.customer-followups-page .followups-modal-ticket-label { color: #7a8798; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.customer-followups-page .followups-modal-ticket strong { font-size: 15px; }
+.customer-followups-page .followups-modal-ticket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; color: #5d6d82; font-size: 11px; }
+.customer-followups-page .followups-modal-ticket-grid b { color: #294d79; font-weight: 700; }
+.customer-followups-page .followups-modal-request { padding-top: 9px; border-top: 1px solid #edf1f5; color: #53647c; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.customer-followups-page .followups-form-stack { display: grid; gap: 12px; }
+.customer-followups-page .followups-form-stack .form-label { margin-bottom: 5px; font-size: 11px; font-weight: 700; }
+.customer-followups-page .followups-form-stack .form-control,
+.customer-followups-page .followups-form-stack .form-select { border-color: #d6dee9; border-radius: 7px; font-size: 12px; }
+.customer-followups-page .followups-form-stack .form-text { font-size: 10px; }
+.customer-followups-page .modal-footer { gap: 8px; padding: 11px 18px; background: #fff; }
+.customer-followups-page .modal-footer .btn { min-width: 92px; border-radius: 7px; font-size: 11px; font-weight: 700; }
+@media (max-width: 767.98px) {
+    .customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(0, 1fr); }
+    .customer-followups-page .followups-filter-action { justify-content: flex-start; }
+    .customer-followups-page .followups-filter-action .btn { flex: 0 0 auto; }
+    .customer-followups-page .modal-dialog { margin: 10px; }
+    .customer-followups-page .modal-body { padding: 13px; }
+    .customer-followups-page .modal-header, .customer-followups-page .modal-footer { padding-left: 14px; padding-right: 14px; }
+}
+
+@media (max-width: 1199.98px) {
+    .customer-followups-page .followups-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .customer-followups-page .followups-card-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .customer-followups-page .followups-card-state { justify-content: flex-start; }
+}
+
+@media (max-width: 767.98px) {
+    .customer-followups-page .followups-section-heading { display: grid; gap: 8px; }
+    .customer-followups-page .followups-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(0, 1fr) auto; }
+    .customer-followups-page .followups-filter-grid > :first-child { grid-column: 1 / -1; }
+    .customer-followups-page .followups-card-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 17px; }
+    .customer-followups-page .followups-card-state { grid-column: 1 / -1; }
+    .customer-followups-page .followups-detail-columns { grid-template-columns: minmax(0, 1fr); }
+    .customer-followups-page .followups-detail-content { padding: 14px; }
+    .customer-followups-page .followups-card-details > summary { padding: 0 17px; }
+    .customer-followups-page .followups-history-row .followups-history-content { padding: 14px; }
+}
+
+@media (max-width: 420px) {
+    .customer-followups-page .followups-filter-grid,
+    .customer-followups-page .followups-card-main { grid-template-columns: minmax(0, 1fr); }
+    .customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(0, 1fr); }
+    .customer-followups-page .followups-filter-grid > :first-child,
+    .customer-followups-page .followups-card-state { grid-column: auto; }
+    .customer-followups-page .followups-filter-action .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .customer-followups-page .followups-card-details > summary i { transition: none; }
+}
+}
+
+/* Final cascade: keep the table readable after the legacy responsive rules. */
+.customer-followups-page .followups-filter,
+.customer-followups-page .followups-table-card { border: 1px solid #dfe7f1 !important; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px rgba(23,54,93,.07) !important; }
+.customer-followups-page .followups-table { min-width: 1160px; table-layout: fixed; }
+.customer-followups-page .followups-table thead th { padding: 14px 13px; background: #18385f; border: 0; color: #fff; font-size: 10px; font-weight: 750; letter-spacing: .045em; text-transform: uppercase; white-space: nowrap; }
+.customer-followups-page .followups-table tbody td { padding: 15px 13px; border-color: #e9eff6; color: #344b68; vertical-align: middle; }
+.customer-followups-page .followups-table tbody tr:hover { background: #f7faff; }
+.customer-followups-page .followups-request-cell span { display: -webkit-box; overflow: hidden; color: #64748b; line-height: 1.45; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.customer-followups-page .followups-table .badge { padding: 6px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; white-space: normal; }
+.customer-followups-page .followups-table .text-bg-warning { background: #fff5d9 !important; border-color: #f3df9b; color: #87651a !important; }
+.customer-followups-page .followups-table .text-bg-success { background: #e6f6ed !important; border-color: #b9e6cb; color: #187044 !important; }
+.customer-followups-page .followups-table .btn { min-width: 82px; border-radius: 8px; font-size: 11px; font-weight: 750; }
+.customer-followups-page .followups-evidence-list { padding-top: 10px; border-top: 1px solid #edf1f5; }
+.customer-followups-page .followups-evidence-list > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+.customer-followups-page .followups-evidence-list a { padding: 6px 9px; border: 1px solid #cbd9eb; border-radius: 7px; background: #f3f7fd; color: #24558c; font-size: 11px; text-decoration: none; }
+.customer-followups-page .followups-result-card { padding: 14px; border: 1px solid #cfe0f4; border-radius: 10px; background: #f5f9ff; }
+.customer-followups-page #customerFollowupModal .modal-content { overflow: hidden; border-radius: 16px; }
+.customer-followups-page #customerFollowupModal .modal-header { background: #2c2955; }
+.customer-followups-page #customerFollowupModal .modal-body { background: #fff; padding: 24px; }
+.customer-followups-page #customerFollowupModal .followups-form-stack { gap: 18px; }
+.customer-followups-page #customerFollowupModal .form-label { color: #2c2955; font-size: 13px; font-weight: 700; }
+.customer-followups-page #customerFollowupModal textarea { min-height: 150px; resize: vertical; border: 1px solid #d8deeb; border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+.customer-followups-page #customerFollowupModal textarea:focus { border-color: #4c5fb1; box-shadow: 0 0 0 .2rem rgba(76,95,177,.14); }
+.customer-followups-page #customerFollowupModal .followup-file-upload { display: flex; min-height: 105px; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px dashed #aeb9d2; border-radius: 10px; background: #fafbfe; color: #2c2955; text-align: center; transition: border-color .15s ease, background .15s ease; }
+.customer-followups-page #customerFollowupModal .followup-file-upload:hover { border-color: #4c5fb1; background: #f3f5ff; }
+.customer-followups-page #customerFollowupModal .followup-file-upload i { color: #4c5fb1; font-size: 25px; }
+.customer-followups-page #customerFollowupModal .followup-file-upload span { font-size: 12px; font-weight: 700; }
+.customer-followups-page #customerFollowupModal .followup-file-upload small { color: #748198; font-size: 10px; }
+.customer-followups-page #customerFollowupModal .form-text { color: #748198; font-size: 11px; }
+.customer-followups-page #customerFollowupModal .modal-footer { padding: 16px 24px; }
+.customer-followups-page #customerFollowupModal .modal-footer .btn-primary { background: #2c2955; border-color: #2c2955; }
+.customer-followups-page #customerFollowupModal .modal-footer .btn-primary:hover { background: #4c5fb1; border-color: #4c5fb1; }
+@media (max-width: 767.98px) {
+    .customer-followups-page .followups-filter-grid--compact { grid-template-columns: minmax(0,1fr); }
+    .customer-followups-page .followups-filter-action .btn { flex: 1; }
+    .customer-followups-page .followups-modal-ticket-grid { grid-template-columns: minmax(0,1fr); }
+}

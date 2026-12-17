@@ -1,0 +1,176 @@
+/* Dedicated presentation layer for the VM activity history page. */
+.wcms-shell--vm .vm-activity-history {
+    width: min(100%, 1080px);
+    max-width: 1080px;
+    margin-inline: auto;
+    gap: 20px;
+}
+
+.wcms-shell--vm .vm-activity-history-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-width: 0;
+    padding: 24px 28px;
+    border: 1px solid #e3e6f0;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff 0%, #fafbff 100%);
+    box-shadow: 0 12px 30px rgba(44, 41, 85, .06);
+}
+
+.wcms-shell--vm .vm-activity-history-heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 16px;
+}
+
+.wcms-shell--vm .vm-activity-history-heading-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border-radius: 14px;
+    background: #2c2955;
+    color: #f9f194;
+    font-size: 1.25rem;
+    box-shadow: 0 8px 16px rgba(44, 41, 85, .18);
+}
+
+.wcms-shell--vm .vm-activity-history-hero .wcms-page-heading {
+    min-width: 0;
+    margin: 0;
+}
+
+.wcms-shell--vm .vm-activity-history-hero .wcms-page-heading-copy {
+    min-width: 0;
+}
+
+.wcms-shell--vm .vm-activity-history-hero h1 {
+    margin: 4px 0 7px;
+    color: #2c2955;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    line-height: 1.2;
+}
+
+.wcms-shell--vm .vm-activity-history-hero p {
+    max-width: 62ch;
+    margin: 0;
+    color: #66708a;
+    font-size: .8rem;
+    line-height: 1.55;
+}
+
+.wcms-shell--vm .vm-activity-history-hero .vm-text-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    border: 1px solid #dfe3ef;
+    border-radius: 10px;
+    background: #fff;
+    color: #4c5fb1;
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.wcms-shell--vm .vm-activity-history-hero .vm-text-link:hover {
+    border-color: #bfc8e9;
+    background: #f5f6ff;
+    transform: translateY(-1px);
+}
+
+.wcms-shell--vm .vm-activity-history-panel {
+    min-width: 0;
+    overflow: hidden;
+    padding: 9px 28px 0;
+    border: 1px solid #e3e6f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(44, 41, 85, .055);
+}
+
+.wcms-shell--vm .vm-activity-list {
+    position: relative;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 6px 0 12px;
+    list-style: none;
+}
+
+.wcms-shell--vm .vm-activity-list::before {
+    position: absolute;
+    top: 24px;
+    bottom: 30px;
+    left: 15px;
+    width: 2px;
+    background: #e2e5f0;
+    content: '';
+}
+
+.wcms-shell--vm .vm-activity-list li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+    padding: 20px 0;
+    border-top: 1px solid #eef0f6;
+}
+
+.wcms-shell--vm .vm-activity-list li:first-child { border-top: 0; }
+
+.wcms-shell--vm .vm-activity-icon {
+    z-index: 1;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: #4c5fb1;
+    color: #fff;
+    font-size: .75rem;
+    box-shadow: 0 0 0 1px #c9cfea;
+}
+
+.wcms-shell--vm .vm-activity-icon--created { background: #5e8c66; box-shadow: 0 0 0 1px #bcd7c1; }
+.wcms-shell--vm .vm-activity-icon--handling { background: #4c5fb1; }
+.wcms-shell--vm .vm-activity-icon--followup { background: #70833a; box-shadow: 0 0 0 1px #ccd582; }
+.wcms-shell--vm .vm-activity-icon--revision { background: #a76e35; box-shadow: 0 0 0 1px #e3c39f; }
+.wcms-shell--vm .vm-activity-icon--note { background: #66588f; box-shadow: 0 0 0 1px #cfc8e5; }
+
+.wcms-shell--vm .vm-activity-copy { min-width: 0; }
+.wcms-shell--vm .vm-activity-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; }
+.wcms-shell--vm .vm-activity-copy strong { color: #2c2955; font-size: .8rem; font-weight: 750; line-height: 1.35; }
+.wcms-shell--vm .vm-activity-copy a { color: #4c5fb1; font-size: .7rem; font-weight: 750; text-decoration: none; }
+.wcms-shell--vm .vm-activity-copy a:hover { text-decoration: underline; }
+.wcms-shell--vm .vm-activity-copy p { margin: 6px 0; color: #59627a; font-size: .73rem; line-height: 1.55; overflow-wrap: anywhere; }
+.wcms-shell--vm .vm-activity-copy small { display: block; color: #8991a6; font-size: .65rem; line-height: 1.4; }
+.wcms-shell--vm .vm-activity-list time { display: inline-flex; align-items: center; gap: 5px; padding-top: 1px; color: #8991a6; font-size: .65rem; white-space: nowrap; }
+.wcms-shell--vm .vm-activity-list time i { color: #a0a7ba; }
+
+.wcms-shell--vm .vm-activity-history-pagination { padding: 8px 0 20px; overflow-x: auto; }
+
+@media (max-width: 700px) {
+    .wcms-shell--vm .vm-activity-history-hero { align-items: flex-start; flex-direction: column; padding: 20px; }
+    .wcms-shell--vm .vm-activity-history-heading { align-items: flex-start; }
+    .wcms-shell--vm .vm-activity-history-hero .vm-text-link { align-self: flex-start; }
+    .wcms-shell--vm .vm-activity-history-panel { padding-inline: 18px; }
+    .wcms-shell--vm .vm-activity-list li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 17px; }
+    .wcms-shell--vm .vm-activity-list time { grid-column: 2; padding-top: 0; }
+}
+
+@media (max-width: 420px) {
+    .wcms-shell--vm .vm-activity-history-heading-icon { width: 42px; height: 42px; flex-basis: 42px; border-radius: 12px; }
+    .wcms-shell--vm .vm-activity-history-heading { gap: 11px; }
+    .wcms-shell--vm .vm-activity-history-panel { padding-inline: 14px; }
+}

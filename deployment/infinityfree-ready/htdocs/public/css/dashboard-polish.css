@@ -1,0 +1,242 @@
+/* Dashboard refinements shared by the role specific screens. */
+.wcms-content .cs-dashboard,
+.wcms-content .vm-dashboard-page,
+.wcms-content .pl-dashboard {
+    min-width: 0;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 330px);
+    align-items: center;
+    gap: 28px;
+    min-height: 218px;
+    margin-bottom: 20px;
+    padding: 27px 30px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 85% 0, rgba(80, 133, 235, .4), transparent 40%), linear-gradient(115deg, #10254a, #183d79);
+    box-shadow: 0 14px 34px rgba(16, 37, 74, .16);
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-kicker {
+    color: #b8d0ff;
+    font-size: .68rem;
+    letter-spacing: .14em;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-hero h1 {
+    margin: 12px 0 8px;
+    color: #fff;
+    font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-hero h1 span {
+    color: #fff;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-hero p {
+    max-width: 56ch;
+    color: #d6e2f7;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-color: rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .08);
+    color: #e2ebfb;
+    font-size: .7rem;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-meta i {
+    color: #b8d0ff;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-hero-tools {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-period {
+    justify-self: end;
+    margin: 0;
+    border-color: rgba(255, 255, 255, .2);
+    background: rgba(8, 24, 54, .3);
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-period > span,
+.wcms-content .cs-dashboard .vm-dashboard-period a {
+    color: #e1eafe;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-period a.active {
+    background: #fff;
+    color: #173b78;
+}
+
+.wcms-content .cs-dashboard .vm-hero-primary,
+.wcms-content .cs-dashboard .vm-hero-secondary {
+    display: inline-flex;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 13px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 10px;
+    background: #fff;
+    color: #173b78;
+    font-size: .75rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.wcms-content .cs-dashboard .vm-hero-primary:hover,
+.wcms-content .cs-dashboard .vm-hero-secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(5, 18, 42, .2);
+    color: #102b5a;
+}
+
+.wcms-content .cs-dashboard .vm-hero-primary b {
+    display: inline-grid;
+    min-width: 23px;
+    height: 23px;
+    place-items: center;
+    padding: 0 5px;
+    border-radius: 7px;
+    background: #edf3ff;
+    color: #2458c6;
+    font-size: .68rem;
+}
+
+.wcms-content .cs-dashboard .vm-dashboard-hero-tools > .wcms-dashboard-profile {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    border-color: rgba(255, 255, 255, .5);
+    box-shadow: 0 5px 15px rgba(5, 18, 42, .12);
+}
+
+.wcms-content .cs-dashboard :is(.vm-hero-primary, .vm-hero-secondary):focus-visible {
+    outline: 3px solid #f1c928;
+    outline-offset: 3px;
+}
+
+.wcms-content .vm-dashboard-page .vm-dashboard-kicker,
+.wcms-content .vm-dashboard-page .vm-dashboard-date {
+    color: #d5e3fb;
+}
+
+.wcms-content .vm-dashboard-page .vm-dashboard-kicker {
+    color: #b8d0ff;
+}
+
+.wcms-content .vm-dashboard-page .vm-dashboard-date i {
+    color: #b8d0ff;
+}
+
+.wcms-content .pl-stat-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.wcms-content .pl-dashboard-hero {
+    min-height: 220px;
+}
+
+.wcms-content .pl-dashboard-panel + .pl-dashboard-panel {
+    margin-top: 18px;
+}
+
+@media (max-width: 1199px) {
+    .wcms-content .pl-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .wcms-content .cs-dashboard .vm-dashboard-hero {
+        grid-template-columns: minmax(0, 1fr) minmax(230px, 290px);
+        gap: 20px;
+        padding: 23px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .wcms-content .cs-dashboard .vm-dashboard-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .wcms-content .cs-dashboard .vm-dashboard-hero-tools {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .wcms-content .cs-dashboard .vm-dashboard-hero-tools > .wcms-dashboard-profile {
+        grid-column: 1 / -1;
+    }
+
+    .wcms-content .pl-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .wcms-content .cs-dashboard .vm-dashboard-hero {
+        gap: 16px;
+        padding: 20px 18px;
+        border-radius: 15px;
+    }
+
+    .wcms-content .cs-dashboard .vm-dashboard-hero-tools {
+        gap: 8px;
+    }
+
+    .wcms-content .cs-dashboard .vm-hero-primary,
+    .wcms-content .cs-dashboard .vm-hero-secondary {
+        min-height: 40px;
+        padding-inline: 9px;
+        font-size: .68rem;
+    }
+
+    .wcms-content .pl-stat-grid {
+        gap: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wcms-content :is(.cs-dashboard, .vm-dashboard-page, .pl-dashboard) *,
+    .wcms-content :is(.cs-dashboard, .vm-dashboard-page, .pl-dashboard) *::before,
+    .wcms-content :is(.cs-dashboard, .vm-dashboard-page, .pl-dashboard) *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

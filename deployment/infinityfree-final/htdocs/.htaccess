@@ -1,0 +1,13 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Only public/ is web-facing. Laravel source files remain unreachable.
+    # Laravel's public disk generates /storage/<file> URLs.
+    RewriteRule ^storage/(.*)$ storage/app/public/$1 [L]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|vendor|tests)(/|$) - [R=404,L]
+    RewriteRule ^(\.env|\.env\..*|artisan|composer\.(json|lock)|package(-lock)?\.json|vite\.config\..*)$ - [R=404,L]
+    RewriteRule ^public/(.*)$ public/$1 [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

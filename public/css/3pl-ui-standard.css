@@ -1,0 +1,135 @@
+/*
+ * WCMS 3PL UI standard
+ * Frontend-only consolidation layer. Keep this file last in the 3PL stack so
+ * legacy page-specific skins cannot reintroduce different chrome or spacing.
+ */
+.wcms-shell--3pl {
+    --wcms-3pl-navy: #132B4F;
+    --wcms-3pl-navy-hover: #1D355A;
+    --wcms-3pl-navy-soft: #1D3B68;
+    --wcms-3pl-yellow: #FFD52A;
+    --wcms-3pl-blue: #2858c7;
+    --wcms-3pl-ink: #1d3152;
+    --wcms-3pl-muted: #71819a;
+    --wcms-3pl-line: #e3eaf4;
+    --wcms-3pl-head: #f5f8fd;
+}
+
+/* Sidebar is intentionally identical to the VM shell skin. */
+.wcms-shell--3pl .wcms-side {
+    width: 270px;
+    flex-basis: 270px;
+    padding: 20px 14px 14px;
+    background: #132B4F;
+    border-right: 1px solid rgba(255, 255, 255, .08);
+}
+.wcms-shell--3pl .wcms-brand { min-height: 58px; margin: 0 7px 22px; padding: 9px 13px; border-radius: 12px; box-shadow: 0 8px 24px rgba(5, 18, 40, .16); }
+.wcms-shell--3pl .wcms-brand img { max-width: 178px; height: 36px; }
+.wcms-shell--3pl .wcms-side > small { padding: 0 12px; color: #91a7c6; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.wcms-shell--3pl .wcms-nav { display: grid; gap: 4px; margin-top: 9px !important; }
+.wcms-shell--3pl .wcms-nav a { min-height: 42px; padding: 9px 11px; border: 1px solid transparent; border-radius: 9px; color: #d6e1f0; font-size: .78rem; font-weight: 600; line-height: 1.25; }
+.wcms-shell--3pl .wcms-nav a:hover { background: #1D355A; color: #fff; }
+.wcms-shell--3pl .wcms-nav a.active,
+.wcms-shell--3pl .wcms-nav a.active:hover,
+.wcms-shell--3pl .wcms-nav a[aria-current="page"] { background: var(--wcms-3pl-navy-soft); border-color: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 3px 0 var(--wcms-3pl-yellow); }
+.wcms-shell--3pl .wcms-nav a.active::before,
+.wcms-shell--3pl .wcms-nav a[aria-current="page"]::before { display: none; }
+.wcms-shell--3pl .wcms-nav-badge { min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--wcms-3pl-yellow); color: var(--wcms-3pl-navy); font-size: 10px; line-height: 19px; }
+.wcms-shell--3pl .wcms-profile-card { margin-top: 14px; padding: 9px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 11px; background: rgba(255, 255, 255, .06); }
+.wcms-shell--3pl .wcms-side > .wcms-profile-card { background: #1D355A; box-shadow: none; }
+.wcms-shell--3pl .wcms-side > .wcms-profile-card:hover { background: #1D3B68; box-shadow: none; }
+.wcms-shell--3pl .wcms-sidebar-toggle--side { background: #1D355A; color: #fff; }
+.wcms-shell--3pl .wcms-sidebar-toggle--side:hover { background: #1D3B68; color: #fff; }
+.wcms-shell--3pl .wcms-sidebar-footer { color: #8ea4c2; }
+.wcms-shell--3pl .wcms-sidebar-footer i { color: #a9c3e7; }
+.wcms-shell--3pl .wcms-sidebar-footer b { color: var(--wcms-3pl-yellow); }
+
+/* Shared page rhythm. */
+.wcms-shell--3pl .wcms-content { max-width: 1600px; padding: 26px 28px 40px; }
+.wcms-shell--3pl :is(.pl-dashboard, .pl-complaint-page, .wcms-profile-page, .wcms-vendor-workspace, .wcms-3pl-history) { min-width: 0; }
+.wcms-shell--3pl :is(.pl-dashboard-panel, .pl-complaint-board, .panel, .card, .wcms-profile-form, .wcms-profile-preview-card) { border-color: var(--wcms-3pl-line); box-shadow: 0 8px 26px rgba(20, 45, 82, .055); }
+.wcms-shell--3pl :is(.btn-primary, .btn-wahana, .pl-filter-submit) { border-color: var(--wcms-3pl-blue); background: var(--wcms-3pl-blue); }
+.wcms-shell--3pl :is(.btn-primary, .btn-wahana, .pl-filter-submit):hover { border-color: #1e469f; background: #1e469f; }
+
+/* History header: keep the existing export action and vendor identity fully
+ * readable instead of allowing the identity card to collapse to its icon. */
+.wcms-shell--3pl .pl-history-page .pl-complaint-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+}
+.wcms-shell--3pl .pl-history-page .pl-complaint-heading > div:first-child { min-width: 0; }
+.wcms-shell--3pl .pl-history-page .pl-complaint-header-actions {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.wcms-shell--3pl .pl-history-page .wcms-3pl-history-export {
+    flex: 0 0 auto;
+    min-width: 158px;
+    justify-content: center;
+    white-space: nowrap;
+}
+.wcms-shell--3pl .pl-history-page .pl-vendor-chip {
+    display: flex;
+    width: 250px;
+    min-width: 220px;
+    max-width: 300px;
+    min-height: 64px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+}
+.wcms-shell--3pl .pl-history-page .pl-vendor-chip-icon { flex: 0 0 38px; }
+.wcms-shell--3pl .pl-history-page .pl-vendor-chip > span:last-child { display: grid; min-width: 0; gap: 3px; }
+.wcms-shell--3pl .pl-history-page .pl-vendor-chip small { display: block; overflow: visible; white-space: nowrap; }
+.wcms-shell--3pl .pl-history-page .pl-vendor-chip strong { display: block; overflow-wrap: anywhere; white-space: normal; }
+
+/* All 3PL data tables: compact cells, readable wrapping, predictable actions. */
+.wcms-shell--3pl :is(.table-responsive, .wcms-complaint-table-wrap, .pl-complaint-table-wrap, .pl-table-wrap) {
+    width: 100%; max-width: 100%; overflow-x: auto; overflow-y: visible; scrollbar-gutter: stable both-edges; overscroll-behavior-inline: contain;
+}
+.wcms-shell--3pl :is(table.table, .wcms-complaint-table, .pl-table, .pl-history-table) {
+    width: 100%; min-width: 980px; margin: 0; table-layout: auto; border-collapse: separate; border-spacing: 0; color: #52647d; font-size: 11px;
+}
+.wcms-shell--3pl :is(table.table, .wcms-complaint-table, .pl-table, .pl-history-table) :is(th, td) {
+    box-sizing: border-box; vertical-align: middle; overflow-wrap: anywhere; border-bottom: 1px solid #edf1f7;
+}
+.wcms-shell--3pl :is(table.table, .wcms-complaint-table, .pl-table, .pl-history-table) thead th {
+    padding: 11px 13px; background: var(--wcms-3pl-head); color: #65758e; font-size: 10px; font-weight: 800; letter-spacing: .04em; line-height: 1.35; text-align: left; white-space: normal;
+}
+.wcms-shell--3pl :is(table.table, .wcms-complaint-table, .pl-table, .pl-history-table) tbody td {
+    min-height: 62px; padding: 12px 13px; color: #52647d; font-size: 11px; line-height: 1.45; white-space: normal;
+}
+.wcms-shell--3pl :is(table.table, .wcms-complaint-table, .pl-table, .pl-history-table) tbody tr:hover { background: #fbfdff; }
+.wcms-shell--3pl :is(.wcms-complaint-ticket, .pl-ticket-link, .pl-complaint-ticket, .fw-semibold) { color: #1e4f9f; overflow-wrap: anywhere; }
+.wcms-shell--3pl :is(.wcms-complaint-secondary, .pl-history-update-cell small) { display: block; margin-top: 3px; color: #8a99ac; font-size: 10px; }
+.wcms-shell--3pl :is(.wcms-complaint-row-actions, .complaint-row-actions, .monitoring-actions, .pl-row-actions) { display: inline-flex; align-items: center; gap: 6px; min-width: max-content; flex-wrap: nowrap; white-space: nowrap; }
+.wcms-shell--3pl :is(.wcms-complaint-row-actions, .complaint-row-actions, .monitoring-actions, .pl-row-actions) .btn { min-height: 32px; padding: 6px 9px; border-radius: 8px; font-size: 10px; white-space: nowrap; }
+.wcms-shell--3pl :is(.wcms-complaint-detail-icon, .complaint-action-icon, .monitoring-action-button, .pl-view-complaint, .pl-row-action) { display: inline-flex; width: auto; min-width: 32px; min-height: 32px; align-items: center; justify-content: center; gap: 5px; padding: 6px 9px; border: 1px solid #dfe7f1; border-radius: 8px; background: #fff; color: #3465ae; font-size: 10px; line-height: 1.2; white-space: nowrap; }
+.wcms-shell--3pl :is(.wcms-complaint-detail-icon, .complaint-action-icon, .monitoring-action-button, .pl-view-complaint, .pl-row-action):hover { border-color: #b9cef0; background: #f3f7ff; color: #154da8; }
+
+/* Remove the remaining purple/violet page accents in favor of the VM blue family. */
+.wcms-shell--3pl :is(.pl-stat-card--violet .pl-stat-icon, .pl-history-summary-icon--violet) { background: #eef4ff; color: var(--wcms-3pl-blue); }
+.wcms-shell--3pl :is(.pl-status--review, .wcms-complaint-badge--info) { border-color: #cbdcf7; background: #eef4ff; color: #2858c7; }
+
+@media (max-width: 767.98px) {
+    .wcms-shell--3pl .wcms-content { padding: 22px 14px 32px; }
+    .wcms-shell--3pl .wcms-side { width: min(280px, 85vw); flex-basis: auto; padding-top: 20px; }
+    .wcms-shell--3pl :is(table.table, .wcms-complaint-table, .pl-table, .pl-history-table) { min-width: 820px; }
+    .wcms-shell--3pl .pl-history-page .pl-complaint-heading { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .wcms-shell--3pl .pl-history-page .pl-complaint-header-actions { width: 100%; align-items: stretch; flex-direction: column; }
+    .wcms-shell--3pl .pl-history-page .wcms-3pl-history-export,
+    .wcms-shell--3pl .pl-history-page .pl-vendor-chip { width: 100%; max-width: none; }
+}
+
+/* History has a legacy high-specificity skin; keep its sidebar on the same
+ * deep-navy contract as every other 3PL page. */
+.wcms-app--3pl-history .wcms-shell--3pl .wcms-side { background: #132B4F; box-shadow: none; }
+.wcms-app--3pl-history .wcms-shell--3pl .wcms-nav a:hover { background: #1D355A; color: #fff; }
+.wcms-app--3pl-history .wcms-shell--3pl .wcms-nav a.active,
+.wcms-app--3pl-history .wcms-shell--3pl .wcms-nav a.active:hover,
+.wcms-app--3pl-history .wcms-shell--3pl .wcms-nav a[aria-current="page"] { background: #1D3B68; color: #fff; box-shadow: inset 3px 0 #FFD52A; }

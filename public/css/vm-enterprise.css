@@ -1,0 +1,441 @@
+/* VM-only visual system. Loaded last so the VM role remains cohesive without
+   changing the shared CS and 3PL interfaces. */
+.wcms-shell--vm {
+    --vm-navy: #142d4e;
+    --vm-navy-2: #1c3d63;
+    --vm-yellow: #ffd43b;
+    --vm-bg: #f5f7fa;
+    --vm-border: #e8edf3;
+    --vm-text: #172b4d;
+    --vm-muted: #64748b;
+    background: var(--vm-bg);
+    color: var(--vm-text);
+}
+
+.wcms-shell--vm .wcms-side {
+    background: var(--vm-navy);
+    border-right: 1px solid rgba(255, 255, 255, .08);
+}
+
+.wcms-shell--vm .wcms-brand {
+    border-radius: 12px;
+    margin-bottom: 23px;
+    box-shadow: 0 8px 24px rgba(4, 18, 37, .16);
+}
+
+.wcms-shell--vm .wcms-nav { gap: 4px; }
+.wcms-shell--vm .wcms-nav a {
+    min-height: 42px;
+    margin: 2px 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #d5dfec;
+    font-size: .875rem;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.wcms-shell--vm .wcms-nav a:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+.wcms-shell--vm .wcms-nav a.active {
+    background: var(--vm-navy-2);
+    border-color: rgba(255, 255, 255, .11);
+    color: #fff;
+    box-shadow: inset 3px 0 var(--vm-yellow);
+}
+.wcms-shell--vm .wcms-nav a .lucide-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+.wcms-shell--vm .wcms-nav-badge {
+    background: var(--vm-yellow);
+    color: var(--vm-navy);
+}
+.wcms-shell--vm .wcms-profile-card {
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 11px;
+    background: rgba(255,255,255,.06);
+}
+
+.wcms-shell--vm .wcms-top {
+    min-height: 68px;
+    height: auto;
+    padding: 10px 28px;
+    border-bottom-color: var(--vm-border);
+    background: #fff;
+}
+.wcms-shell--vm .wcms-top-label .eyebrow { color: var(--vm-muted); }
+.wcms-shell--vm .wcms-header-page-title {
+    color: var(--vm-text);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+.wcms-shell--vm .wcms-sidebar-toggle {
+    border-color: var(--vm-border);
+    color: var(--vm-navy);
+}
+.wcms-shell--vm .wcms-sidebar-toggle:hover {
+    border-color: #d5dfec;
+    background: #f5f8fc;
+    color: var(--vm-navy-2);
+}
+.wcms-shell--vm .wcms-content {
+    min-width: 0;
+    background: var(--vm-bg);
+}
+
+/* Common page surfaces across VM dashboards, ticket queues, reports and admin. */
+.wcms-shell--vm .wcms-content :is(.card, .panel, .filter-card, .table-responsive,
+    .user-admin-card, .vendor-admin-card, .wcms-report-stat, .wcms-report-panel) {
+    border-color: var(--vm-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(20, 45, 78, .035);
+}
+.wcms-shell--vm .wcms-content :is(input.form-control, select.form-select, textarea.form-control) {
+    min-height: 40px;
+    border-color: #dce4ed;
+    border-radius: 8px;
+    color: var(--vm-text);
+    box-shadow: none;
+}
+.wcms-shell--vm .wcms-content :is(input.form-control, select.form-select, textarea.form-control):focus {
+    border-color: #6e8eaf;
+    box-shadow: 0 0 0 3px rgba(28, 61, 99, .1);
+}
+.wcms-shell--vm .wcms-content .btn-primary,
+.wcms-shell--vm .wcms-content .btn-wahana {
+    border-color: var(--vm-navy);
+    border-radius: 8px;
+    background: var(--vm-navy);
+    color: #fff;
+    font-weight: 600;
+}
+.wcms-shell--vm .wcms-content .btn-primary:hover,
+.wcms-shell--vm .wcms-content .btn-wahana:hover {
+    border-color: var(--vm-navy-2);
+    background: var(--vm-navy-2);
+}
+.wcms-shell--vm .wcms-content .table thead th {
+    background: #f7f9fb;
+    color: #64748b;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+}
+.wcms-shell--vm .wcms-content .table tbody tr:hover > * { background-color: #f8fafc; }
+.wcms-shell--vm .wcms-content .pagination { gap: 3px; }
+.wcms-shell--vm .wcms-content .page-link {
+    border-color: var(--vm-border);
+    color: var(--vm-navy-2);
+}
+.wcms-shell--vm .wcms-content .page-item.active .page-link {
+    border-color: var(--vm-navy);
+    background: var(--vm-navy);
+    color: #fff;
+}
+.wcms-shell--vm .wcms-content :is(.user-admin-hero, .vendor-admin-hero, .wcms-report-heading) {
+    border-radius: 14px;
+    background: var(--vm-navy);
+    color: #fff;
+}
+.wcms-shell--vm .wcms-content :is(.user-admin-hero, .vendor-admin-hero, .wcms-report-heading) :is(h1, .page-title) {
+    color: #fff;
+}
+.wcms-shell--vm .wcms-content :is(.user-admin-hero, .vendor-admin-hero, .wcms-report-heading) p {
+    color: #d2ddeb;
+}
+.wcms-shell--vm .wcms-content :is(.user-admin-card, .vendor-admin-card, .wcms-report-panel) {
+    background: #fff;
+}
+.wcms-shell--vm .wcms-content :is(.user-table-wrap, .vendor-table-wrap) {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Dashboard refinements: compact welcome area, balanced analytics and readable
+   long-range trends. */
+.wcms-shell--vm .vm-dashboard-page { gap: 15px; }
+.wcms-shell--vm .vm-dashboard-page .vm-dashboard-hero {
+    min-height: 0;
+    padding: 23px 26px;
+    border-radius: 15px;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-dashboard-hero h1 {
+    margin-top: 7px;
+    font-size: clamp(1.55rem, 2.2vw, 2rem);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-dashboard-hero p { max-width: 62ch; }
+.wcms-shell--vm .vm-dashboard-page .vm-dashboard-date { margin-top: 9px; }
+.wcms-shell--vm .vm-dashboard-page .vm-dashboard-hero-actions { min-width: 0; }
+.wcms-shell--vm .vm-dashboard-page .vm-dashboard-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-stat-card {
+    min-height: 116px;
+    padding: 14px 15px 12px;
+    border-color: var(--vm-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(20, 45, 78, .035);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-stat-card:hover {
+    border-color: #cbd7e5;
+    box-shadow: 0 8px 18px rgba(20, 45, 78, .075);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-stat-card > strong {
+    font-variant-numeric: tabular-nums;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-dashboard-chart-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, .9fr);
+    gap: 13px;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-chart-panel .vm-dashboard-period {
+    flex: 0 0 auto;
+    border-color: var(--vm-border);
+    background: #f7f9fb;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-chart-panel .vm-dashboard-period a { color: var(--vm-muted); }
+.wcms-shell--vm .vm-dashboard-page .vm-chart-panel .vm-dashboard-period a.active {
+    background: #fff;
+    color: var(--vm-navy);
+    box-shadow: 0 1px 4px rgba(20, 45, 78, .12);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-chart-panel { min-height: 250px; }
+.wcms-shell--vm .vm-dashboard-page .vm-trend-chart {
+    height: 160px;
+    margin-inline: 17px;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-trend-column { position: relative; }
+.wcms-shell--vm .vm-dashboard-page .vm-trend-column:hover .vm-trend-bar {
+    filter: brightness(.88);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-trend-chart--long .vm-trend-label { visibility: hidden; }
+.wcms-shell--vm .vm-dashboard-page .vm-trend-chart--long .vm-trend-column:nth-child(9n + 1) .vm-trend-label {
+    visibility: visible;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-trend-chart--long .vm-trend-value { visibility: hidden; }
+.wcms-shell--vm .vm-dashboard-page .vm-trend-chart--long .vm-trend-column:nth-child(9n + 1) .vm-trend-value {
+    visibility: visible;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-trend-chart--medium .vm-trend-label { visibility: hidden; }
+.wcms-shell--vm .vm-dashboard-page .vm-trend-chart--medium .vm-trend-column:nth-child(5n + 1) .vm-trend-label { visibility: visible; }
+.wcms-shell--vm .vm-dashboard-page .vm-status-chart {
+    display: grid;
+    grid-template-columns: minmax(112px, .8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 15px;
+    padding: 5px 17px 18px;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-single {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 18px 16px 22px;
+    text-align: center;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-single-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 11px;
+    background: #eef3f8;
+    color: var(--vm-navy-2);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-single > strong {
+    color: var(--vm-text);
+    font-size: 1.55rem;
+    font-variant-numeric: tabular-nums;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-single > span:nth-of-type(2) {
+    color: var(--vm-muted);
+    font-size: .75rem;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-single > div {
+    width: min(260px, 90%);
+    height: 7px;
+    margin-top: 7px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #edf1f5;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-single > div i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--vm-navy-2);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-donut-wrap {
+    display: grid;
+    place-items: center;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-donut {
+    display: grid;
+    width: clamp(112px, 11vw, 148px);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--status-donut);
+    position: relative;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-donut::before {
+    position: absolute;
+    inset: 17%;
+    border-radius: inherit;
+    background: #fff;
+    content: "";
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-donut > span {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-donut strong {
+    color: var(--vm-text);
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-donut small {
+    color: var(--vm-muted);
+    font-size: .63rem;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-legend {
+    display: grid;
+    max-height: 175px;
+    gap: 8px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0 4px 0 0;
+    list-style: none;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-legend li {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+    color: #52637d;
+    font-size: .68rem;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-legend li > span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--legend-color);
+}
+.wcms-shell--vm .vm-dashboard-page .vm-status-legend strong {
+    color: var(--vm-text);
+    font-size: .68rem;
+    font-variant-numeric: tabular-nums;
+}
+.wcms-shell--vm .vm-dashboard-page .vm-activity-list li { padding-block: 11px; }
+.wcms-shell--vm .vm-dashboard-page .vm-activity-icon--created { background: #edf6ef; color: #34784a; }
+.wcms-shell--vm .vm-dashboard-page .vm-activity-icon--status { background: #edf3fb; color: #416995; }
+.wcms-shell--vm .vm-dashboard-page .vm-activity-icon--handling { background: #eef4ff; color: #315fa7; }
+.wcms-shell--vm .vm-dashboard-page .vm-activity-icon--revision { background: #fff1eb; color: #ad6137; }
+.wcms-shell--vm .vm-dashboard-page .vm-activity-icon--followup { background: #eaf7f6; color: #287c77; }
+.wcms-shell--vm .vm-dashboard-page .vm-activity-icon--note { background: #f2effb; color: #725da3; }
+.wcms-shell--vm .vm-dashboard-page.is-loading .vm-stat-card,
+.wcms-shell--vm .vm-dashboard-page.is-loading .vm-dashboard-panel {
+    opacity: .58;
+    pointer-events: none;
+}
+.wcms-shell--vm .vm-dashboard-page.is-loading .vm-stat-card > :not(.vm-stat-icon) {
+    color: transparent !important;
+    background: linear-gradient(100deg, #e8edf3 35%, #f7f9fb 50%, #e8edf3 65%);
+    background-size: 220% 100%;
+    animation: vm-dashboard-skeleton 1.15s ease-in-out infinite;
+    border-radius: 5px;
+}
+.wcms-shell--vm .vm-dashboard-page.is-loading .wcms-refresh-button i {
+    animation: vm-dashboard-spin .8s linear infinite;
+}
+@keyframes vm-dashboard-spin { to { transform: rotate(360deg); } }
+@keyframes vm-dashboard-skeleton { to { background-position-x: -220%; } }
+
+.wcms-shell--vm .vm-activity-history {
+    display: grid;
+    gap: 14px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+.wcms-shell--vm .vm-activity-history-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 21px 24px;
+    border: 1px solid var(--vm-border);
+    border-radius: 13px;
+    background: #fff;
+}
+.wcms-shell--vm .vm-activity-history-hero h1 {
+    margin: 5px 0;
+    color: var(--vm-text);
+    font-size: 1.45rem;
+    font-weight: 750;
+    letter-spacing: -.03em;
+}
+.wcms-shell--vm .vm-activity-history-hero p { margin: 0; color: var(--vm-muted); font-size: .82rem; }
+.wcms-shell--vm .vm-activity-history-panel { padding-top: 3px; }
+.wcms-shell--vm .vm-activity-history-panel .vm-activity-list { padding-inline: 23px; }
+.wcms-shell--vm .vm-activity-history-panel .vm-activity-list li { padding-block: 15px; }
+.wcms-shell--vm .vm-activity-history-panel .vm-activity-list time { font-size: .69rem; }
+.wcms-shell--vm .vm-activity-history-pagination { padding: 0 22px 18px; }
+
+@media (max-width: 575.98px) {
+    .wcms-shell--vm .vm-activity-history-hero { align-items: flex-start; flex-direction: column; padding: 18px; }
+    .wcms-shell--vm .vm-activity-history-panel .vm-activity-list { padding-inline: 15px; }
+    .wcms-shell--vm .vm-activity-history-panel .vm-activity-list li { grid-template-columns: 29px minmax(0, 1fr); }
+    .wcms-shell--vm .vm-activity-history-panel .vm-activity-list time { grid-column: 2; justify-self: start; }
+    .wcms-shell--vm .vm-activity-history-pagination { padding-inline: 14px; overflow-x: auto; }
+}
+
+@media (max-width: 991.98px) {
+    .wcms-shell--vm .vm-dashboard-page .vm-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wcms-shell--vm .vm-dashboard-page .vm-dashboard-chart-grid { grid-template-columns: 1fr; }
+    .wcms-shell--vm .vm-dashboard-page .vm-status-chart { grid-template-columns: minmax(120px, .55fr) minmax(0, 1fr); }
+}
+@media (max-width: 575.98px) {
+    .wcms-shell--vm .vm-dashboard-page { gap: 12px; }
+    .wcms-shell--vm .vm-dashboard-page .vm-dashboard-hero { padding: 18px; }
+    .wcms-shell--vm .vm-dashboard-page .vm-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .wcms-shell--vm .vm-dashboard-page .vm-stat-card { min-height: 106px; padding: 12px; }
+    .wcms-shell--vm .vm-dashboard-page .vm-dashboard-chart-grid { gap: 10px; }
+    .wcms-shell--vm .vm-dashboard-page .vm-trend-chart--long .vm-trend-column:nth-child(9n + 1) .vm-trend-label,
+    .wcms-shell--vm .vm-dashboard-page .vm-trend-chart--long .vm-trend-column:nth-child(9n + 1) .vm-trend-value { visibility: hidden; }
+    .wcms-shell--vm .vm-dashboard-page .vm-trend-chart--long .vm-trend-column:nth-child(15n + 1) .vm-trend-label { visibility: visible; }
+    .wcms-shell--vm .vm-dashboard-page .vm-trend-chart--medium .vm-trend-column:nth-child(5n + 1) .vm-trend-label { visibility: hidden; }
+    .wcms-shell--vm .vm-dashboard-page .vm-trend-chart--medium .vm-trend-column:nth-child(7n + 1) .vm-trend-label { visibility: visible; }
+    .wcms-shell--vm .vm-dashboard-page .vm-status-chart { grid-template-columns: 1fr; }
+    .wcms-shell--vm .vm-dashboard-page .vm-status-legend { width: 100%; max-height: 135px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wcms-shell--vm .vm-dashboard-page.is-loading .wcms-refresh-button i { animation: none; }
+    .wcms-shell--vm .vm-dashboard-page.is-loading .vm-stat-card > :not(.vm-stat-icon) { animation: none; }
+}
+
+@media (max-width: 767.98px) {
+    .wcms-shell--vm .wcms-top { min-height: 62px; padding: 8px 14px; }
+    .wcms-shell--vm .wcms-content { padding: 18px 14px; }
+    .wcms-shell--vm .wcms-top-actions { gap: 8px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wcms-shell--vm *, .wcms-shell--vm *::before, .wcms-shell--vm *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

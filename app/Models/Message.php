@@ -1,0 +1,3 @@
+<?php
+namespace App\Models; use Illuminate\Database\Eloquent\Model;
+class Message extends Model { protected $table='complaint_messages'; protected $fillable=['complaint_id','user_id','body','internal','recipient_role','recipient_user_id']; protected $casts=['internal'=>'boolean']; public function user(){return $this->belongsTo(User::class);} public function recipient(){return $this->belongsTo(User::class,'recipient_user_id');} public function reads(){return $this->hasMany(MessageRead::class);} public function recipients(){return $this->belongsToMany(User::class,'complaint_message_recipients','message_id','user_id')->withPivot(['read_at'])->withTimestamps();} }
